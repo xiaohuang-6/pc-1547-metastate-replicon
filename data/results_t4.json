@@ -1,0 +1,183 @@
+{
+  "dps": 80,
+  "eps_expansion_6d": {
+    "C_d_reflection_checks": [
+      {
+        "C_6_minus_eps": "6.66432440723754937052382148509",
+        "eps": "0.5",
+        "reflection_err": "8.434e-81"
+      },
+      {
+        "C_6_minus_eps": "6.09984443077831177897141081589",
+        "eps": "0.2",
+        "reflection_err": "1.687e-80"
+      },
+      {
+        "C_6_minus_eps": "6.00617294485625113139586216376",
+        "eps": "0.05",
+        "reflection_err": "2.530e-80"
+      }
+    ],
+    "eps_expansion_O1": {
+      "beta": "eps/2 + 1",
+      "bray_moore_theta_at_Tc_analogy": "2 - 2*eps/3",
+      "bray_moore_zeta_at_Tc_analogy": "4 - eps/3",
+      "eta": "-eps/3",
+      "fisher_residual_Oeps": "0",
+      "four_nu_over_beta_residual_Oeps": "0",
+      "gamma_to_Oeps": "eps + 1",
+      "hyperscaling_residual_Oeps": "0",
+      "nu": "5*eps/12 + 1/2"
+    },
+    "note": "At d=6 (eps=0), mean-field gives theta(0)=2, zeta=4; Bray-Moore (d-2+eta)/2 gives theta=2-2*eps/3, zeta=4-eps/3 as an unproven heuristic ansatz (NOT established for T<Tc)."
+  },
+  "temesvari_algebra": {
+    "C_d_checks": [
+      {
+        "C_d_gamma": "6.66432440723754937052382148509",
+        "C_d_quad": "6.66432440723754937052382148509",
+        "abs_err": "3.374e-80",
+        "d": "6.5"
+      },
+      {
+        "C_d_gamma": "9.42477796076937971538793014984",
+        "C_d_quad": "9.42477796076937971538793014984",
+        "abs_err": "0.0",
+        "d": "7.0"
+      },
+      {
+        "C_d_gamma": "19.9929732217126481115714644553",
+        "C_d_quad": "19.9929732217126481115714644553",
+        "abs_err": "4.048e-79",
+        "d": "7.5"
+      }
+    ],
+    "feynman_deg2_poles": {
+      "I_LL_1_eps": "-p2/3 - 2",
+      "I_RL_1_eps": "-p2/3 - 1",
+      "I_RR_1_eps": "-p2/3"
+    },
+    "raw_B1_B7_uv_coefficients": [
+      {
+        "component": "Sigma_R_xx",
+        "note": "Raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) with Eq. (A1) prior to full replica-sum/mass-band renormalization; only Sigma_R_xx matches Table I's p2 coefficient directly here. Table I internal 1/eps UV cancellation is verified separately in table1_uv_cancellation_all_7_rows.",
+        "ratio_p2_check": "4",
+        "raw_c_t12t2": "r**2",
+        "raw_c_t1t2": "-4",
+        "table1_f_const": "4",
+        "table1_f_p2": "4"
+      },
+      {
+        "component": "Sigma_L_xx",
+        "note": "Raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) with Eq. (A1) prior to full replica-sum/mass-band renormalization; only Sigma_R_xx matches Table I's p2 coefficient directly here. Table I internal 1/eps UV cancellation is verified separately in table1_uv_cancellation_all_7_rows.",
+        "ratio_p2_check": "12",
+        "raw_c_t12t2": "r**2 + 12",
+        "raw_c_t1t2": "-12",
+        "table1_f_const": "0",
+        "table1_f_p2": "4"
+      },
+      {
+        "component": "Sigma_x_x1x1",
+        "note": "Raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) with Eq. (A1) prior to full replica-sum/mass-band renormalization; only Sigma_R_xx matches Table I's p2 coefficient directly here. Table I internal 1/eps UV cancellation is verified separately in table1_uv_cancellation_all_7_rows.",
+        "ratio_p2_check": "0",
+        "raw_c_t12t2": "r**2 + 3",
+        "raw_c_t1t2": "-4",
+        "table1_f_const": "0",
+        "table1_f_p2": "0"
+      },
+      {
+        "component": "Sigma_1_xx1",
+        "note": "Raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) with Eq. (A1) prior to full replica-sum/mass-band renormalization; only Sigma_R_xx matches Table I's p2 coefficient directly here. Table I internal 1/eps UV cancellation is verified separately in table1_uv_cancellation_all_7_rows.",
+        "ratio_p2_check": "0",
+        "raw_c_t12t2": "3*r**2 - 3*r/2 - 3",
+        "raw_c_t1t2": "0",
+        "table1_f_const": "2*r",
+        "table1_f_p2": "0"
+      },
+      {
+        "component": "Sigma_L_x1x1",
+        "note": "Raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) with Eq. (A1) prior to full replica-sum/mass-band renormalization; only Sigma_R_xx matches Table I's p2 coefficient directly here. Table I internal 1/eps UV cancellation is verified separately in table1_uv_cancellation_all_7_rows.",
+        "ratio_p2_check": "18",
+        "raw_c_t12t2": "24",
+        "raw_c_t1t2": "-18",
+        "table1_f_const": "0",
+        "table1_f_p2": "4"
+      },
+      {
+        "component": "Sigma_LA_x1x1",
+        "note": "Raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) with Eq. (A1) prior to full replica-sum/mass-band renormalization; only Sigma_R_xx matches Table I's p2 coefficient directly here. Table I internal 1/eps UV cancellation is verified separately in table1_uv_cancellation_all_7_rows.",
+        "ratio_p2_check": "0",
+        "raw_c_t12t2": "-17",
+        "raw_c_t1t2": "8",
+        "table1_f_const": "4",
+        "table1_f_p2": "0"
+      }
+    ],
+    "table1_total_f_sigma_fl_cancellation": [
+      {
+        "component": "Sigma_L_xx",
+        "f_plus_sigma_plus_fl": "0"
+      },
+      {
+        "component": "Sigma_x_x1x1",
+        "f_plus_sigma_plus_fl": "0"
+      },
+      {
+        "component": "Sigma_1_xx1",
+        "f_plus_sigma_plus_fl": "0"
+      }
+    ],
+    "table1_uv_cancellation_all_7_rows": [
+      {
+        "component": "Sigma_R_xx",
+        "f_d6_coeff_1_eps": "2/3 - 2*p2/9",
+        "sigma_a_d6_coeff_1_eps": "2*p2/9 - 2/3",
+        "sum_f_plus_sigma_a": "0",
+        "uv_limit_p2_to_inf": "0"
+      },
+      {
+        "component": "Sigma_L_xx",
+        "f_d6_coeff_1_eps": "-2*p2/9",
+        "sigma_a_d6_coeff_1_eps": "2*p2/9 - 2*(1 - r**2)**2/(3*(p2 + 1))",
+        "sum_f_plus_sigma_a": "-2*(r**2 - 1)**2/(3*p2 + 3)",
+        "uv_limit_p2_to_inf": "0"
+      },
+      {
+        "component": "Sigma_x_x1x1",
+        "f_d6_coeff_1_eps": "0",
+        "sigma_a_d6_coeff_1_eps": "-2*(1 - r**2)**2/(3*p2)",
+        "sum_f_plus_sigma_a": "-2*(r**2 - 1)**2/(3*p2)",
+        "uv_limit_p2_to_inf": "0"
+      },
+      {
+        "component": "Sigma_1_xx1",
+        "f_d6_coeff_1_eps": "r/3",
+        "sigma_a_d6_coeff_1_eps": "-r*(1 - (1 - r**2)**2/(p2*(p2 + 1)))/3",
+        "sum_f_plus_sigma_a": "r*(r**2 - 1)**2/(3*p2*(p2 + 1))",
+        "uv_limit_p2_to_inf": "0"
+      },
+      {
+        "component": "deltaSigma_xx1",
+        "f_d6_coeff_1_eps": "r/3",
+        "sigma_a_d6_coeff_1_eps": "-r/3",
+        "sum_f_plus_sigma_a": "0",
+        "uv_limit_p2_to_inf": "0"
+      },
+      {
+        "component": "Sigma_L_x1x1",
+        "f_d6_coeff_1_eps": "-2*p2/9",
+        "sigma_a_d6_coeff_1_eps": "2*p2/9",
+        "sum_f_plus_sigma_a": "0",
+        "uv_limit_p2_to_inf": "0"
+      },
+      {
+        "component": "Sigma_LA_x1x1",
+        "f_d6_coeff_1_eps": "2/3",
+        "sigma_a_d6_coeff_1_eps": "-2/3",
+        "sum_f_plus_sigma_a": "0",
+        "uv_limit_p2_to_inf": "0"
+      }
+    ]
+  },
+  "theorem": "T4_Temesvari_propagator_TableI_and_eps_expansion"
+}

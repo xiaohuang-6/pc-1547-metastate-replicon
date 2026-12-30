@@ -1,0 +1,264 @@
+{
+  "checks": [
+    {
+      "abs_diff": "4.441e-16",
+      "cpp": "1.23003128915935",
+      "python": "1.23003128915935",
+      "quantity": "I3(0.38)",
+      "rel_diff": "3.610e-16",
+      "theorem": "T1",
+      "tolerance": "1.0e-12"
+    },
+    {
+      "abs_diff": "2.220e-16",
+      "cpp": "1.36204519519668",
+      "python": "1.36204519519668",
+      "quantity": "c3(0.38)",
+      "rel_diff": "1.630e-16",
+      "theorem": "T1",
+      "tolerance": "1.0e-12"
+    },
+    {
+      "abs_diff": "0.000e+00",
+      "cpp": "0.443470182872504",
+      "python": "0.443470182872504",
+      "quantity": "r*(3,0.38)",
+      "rel_diff": "0.000e+00",
+      "theorem": "T1",
+      "tolerance": "1.0e-12"
+    },
+    {
+      "abs_diff": "8.882e-16",
+      "cpp": "6.32822069004766",
+      "python": "6.32822069004766",
+      "quantity": "FT(3,0.38)",
+      "rel_diff": "1.404e-16",
+      "theorem": "T1",
+      "tolerance": "1.0e-12"
+    },
+    {
+      "abs_diff": "4.441e-16",
+      "cpp": "4.44089209850063e-16",
+      "python": "0",
+      "quantity": "c3(1)_err",
+      "rel_diff": "4.441e-16",
+      "theorem": "T1",
+      "tolerance": "1.0e-12"
+    },
+    {
+      "abs_diff": "4.441e-16",
+      "cpp": "1.49601497931453",
+      "python": "1.49601497931453",
+      "quantity": "I4(1.02)",
+      "rel_diff": "2.968e-16",
+      "theorem": "T1",
+      "tolerance": "1.0e-12"
+    },
+    {
+      "abs_diff": "4.441e-16",
+      "cpp": "1.96272145640901",
+      "python": "1.96272145640901",
+      "quantity": "c4(1.02)",
+      "rel_diff": "2.263e-16",
+      "theorem": "T1",
+      "tolerance": "1.0e-12"
+    },
+    {
+      "abs_diff": "6.883e-15",
+      "cpp": "1.36158833132099",
+      "python": "1.361588331321",
+      "quantity": "torus(3,32)",
+      "rel_diff": "5.055e-15",
+      "theorem": "T1",
+      "tolerance": "1.0e-11"
+    },
+    {
+      "abs_diff": "4.721e-13",
+      "cpp": "1.96156189727347",
+      "python": "1.961561897273",
+      "quantity": "torus(4,32)",
+      "rel_diff": "2.407e-13",
+      "theorem": "T1",
+      "tolerance": "1.0e-11"
+    },
+    {
+      "abs_diff": "8.327e-17",
+      "cpp": "-0.0909090909090909",
+      "python": "-0.090909090909091",
+      "quantity": "modelA_K12",
+      "rel_diff": "9.159e-16",
+      "theorem": "T2",
+      "tolerance": "1.0e-14"
+    },
+    {
+      "abs_diff": "1.943e-16",
+      "cpp": "0.0717190504074095",
+      "python": "0.0717190504074097",
+      "quantity": "P0_het24_DFT",
+      "rel_diff": "2.709e-15",
+      "theorem": "T2",
+      "tolerance": "1.0e-13"
+    },
+    {
+      "abs_diff": "1.041e-16",
+      "cpp": "0.0380923748016356",
+      "python": "0.0380923748016357",
+      "quantity": "P0_ht24_DFT",
+      "rel_diff": "2.732e-15",
+      "theorem": "T2",
+      "tolerance": "1.0e-13"
+    },
+    {
+      "abs_diff": "5.684e-14",
+      "cpp": "314.977828928376",
+      "python": "314.977828928376",
+      "quantity": "G_inter(0.1)",
+      "rel_diff": "1.805e-16",
+      "theorem": "T3",
+      "tolerance": "1.0e-12"
+    },
+    {
+      "abs_diff": "5.684e-14",
+      "cpp": "5.6843418860808e-14",
+      "python": "0",
+      "quantity": "G_0p1_stieltjes_err",
+      "rel_diff": "5.684e-14",
+      "theorem": "T3",
+      "tolerance": "1.0e-12"
+    },
+    {
+      "abs_diff": "4.441e-16",
+      "cpp": "4.44089209850063e-16",
+      "python": "0",
+      "quantity": "G_1p0_stieltjes_err",
+      "rel_diff": "4.441e-16",
+      "theorem": "T3",
+      "tolerance": "1.0e-13"
+    },
+    {
+      "abs_diff": "1.137e-13",
+      "cpp": "305.780242687847",
+      "python": "305.780242687848",
+      "quantity": "G_0p1_k160",
+      "rel_diff": "3.718e-16",
+      "theorem": "T3",
+      "tolerance": "1.0e-11"
+    },
+    {
+      "abs_diff": "0.000e+00",
+      "cpp": "0.892699081698724",
+      "python": "0.892699081698724",
+      "quantity": "c0_exact",
+      "rel_diff": "0.000e+00",
+      "theorem": "T3",
+      "tolerance": "1.0e-14"
+    },
+    {
+      "abs_diff": "0.000e+00",
+      "cpp": "8.15394752570157e-05",
+      "python": "8.15394752570157e-05",
+      "quantity": "D5_KL(r=3)",
+      "rel_diff": "0.000e+00",
+      "theorem": "T3",
+      "tolerance": "1.0e-14"
+    },
+    {
+      "abs_diff": "1.654e-24",
+      "cpp": "4.13981365194083e-09",
+      "python": "4.13981365194083e-09",
+      "quantity": "D5_KL(r=10)",
+      "rel_diff": "3.996e-16",
+      "theorem": "T3",
+      "tolerance": "1.0e-14"
+    },
+    {
+      "abs_diff": "2.776e-17",
+      "cpp": "2.77555756156289e-17",
+      "python": "0",
+      "quantity": "B3(1,1)_err",
+      "rel_diff": "2.776e-17",
+      "theorem": "T3",
+      "tolerance": "1.0e-14"
+    },
+    {
+      "abs_diff": "8.674e-19",
+      "cpp": "8.67361737988404e-19",
+      "python": "0",
+      "quantity": "B5(2,1)_err",
+      "rel_diff": "8.674e-19",
+      "theorem": "T3",
+      "tolerance": "1.0e-14"
+    },
+    {
+      "abs_diff": "3.553e-15",
+      "cpp": "6.66432440723755",
+      "python": "6.66432440723755",
+      "quantity": "C_{6.5}_quad",
+      "rel_diff": "5.331e-16",
+      "theorem": "T4",
+      "tolerance": "1.0e-11"
+    },
+    {
+      "abs_diff": "3.553e-15",
+      "cpp": "3.5527136788005e-15",
+      "python": "0",
+      "quantity": "C_{6.5}_err",
+      "rel_diff": "3.553e-15",
+      "theorem": "T4",
+      "tolerance": "1.0e-11"
+    },
+    {
+      "abs_diff": "3.997e-15",
+      "cpp": "-1.06430416838038",
+      "python": "-1.06430416838038",
+      "quantity": "D3_z",
+      "rel_diff": "3.755e-15",
+      "theorem": "T5",
+      "tolerance": "1.0e-13"
+    },
+    {
+      "abs_diff": "3.886e-16",
+      "cpp": "0.287190930284676",
+      "python": "0.287190930284676",
+      "quantity": "D3_p",
+      "rel_diff": "1.353e-15",
+      "theorem": "T5",
+      "tolerance": "1.0e-13"
+    },
+    {
+      "abs_diff": "3.109e-15",
+      "cpp": "1.00561053192107",
+      "python": "1.00561053192107",
+      "quantity": "D4_mu",
+      "rel_diff": "3.091e-15",
+      "theorem": "T5",
+      "tolerance": "1.0e-13"
+    },
+    {
+      "abs_diff": "3.431e-11",
+      "cpp": "35.3011345425657",
+      "python": "35.3011345426",
+      "quantity": "D4_chi2",
+      "rel_diff": "9.720e-13",
+      "theorem": "T5",
+      "tolerance": "1.0e-10"
+    },
+    {
+      "abs_diff": "1.589e-18",
+      "cpp": "1.31014137387841e-06",
+      "python": "1.31014137388e-06",
+      "quantity": "D4_p_all6",
+      "rel_diff": "1.213e-12",
+      "theorem": "T5",
+      "tolerance": "1.0e-13"
+    }
+  ],
+  "max_rel_diff_by_theorem": {
+    "T1": "2.407e-13",
+    "T2": "2.732e-15",
+    "T3": "5.684e-14",
+    "T4": "3.553e-15",
+    "T5": "1.213e-12"
+  },
+  "n_checks": 28
+}

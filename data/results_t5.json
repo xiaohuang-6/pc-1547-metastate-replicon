@@ -1,0 +1,276 @@
+{
+  "D3_inputs_verbatim": {
+    "eta_Tc_D3": "-0.3900(36) (arXiv:1312.2790, p. 4, citing arXiv:1310.2910)",
+    "theta0_eq_2010_via_2020": "0.377(14) (arXiv:2006.12930, p. 29, citing ref. 81)",
+    "theta0_mp_2013": "0.38(2) (arXiv:1312.2790, p. 2; arXiv:1003.2569)",
+    "zeta": "2.3(3) (arXiv:1704.01390, p. 4, W/R<0.75, T=0.698, L<=24, N_I=10, N_O=1280)"
+  },
+  "D3_precision_forecast": [
+    {
+      "error_reduction_factor": "2.863281433",
+      "optimistic_NI_from_10": "81.98380567",
+      "optimistic_NI_multiplier": "8.198380567",
+      "required_sigma_zeta": "0.104774891",
+      "significance_sigma": 3,
+      "target_gap_abs": "0.32"
+    },
+    {
+      "error_reduction_factor": "4.934637712",
+      "optimistic_NI_from_10": "243.5064935",
+      "optimistic_NI_multiplier": "24.35064935",
+      "required_sigma_zeta": "0.06079473661",
+      "significance_sigma": 5,
+      "target_gap_abs": "0.32"
+    },
+    {
+      "error_reduction_factor": "4.717281765",
+      "optimistic_NI_from_10": "222.5274725",
+      "optimistic_NI_multiplier": "22.25274725",
+      "required_sigma_zeta": "0.06359594676",
+      "significance_sigma": 3,
+      "target_gap_abs": "0.20"
+    },
+    {
+      "error_reduction_factor": "8.660254038",
+      "optimistic_NI_from_10": "750.0",
+      "optimistic_NI_multiplier": "75.0",
+      "required_sigma_zeta": "0.03464101615",
+      "significance_sigma": 5,
+      "target_gap_abs": "0.20"
+    },
+    {
+      "error_reduction_factor": "11.25",
+      "optimistic_NI_from_10": "1265.625",
+      "optimistic_NI_multiplier": "126.5625",
+      "required_sigma_zeta": "0.02666666667",
+      "significance_sigma": 3,
+      "target_gap_abs": "0.10"
+    },
+    {
+      "error_reduction_factor": "inf",
+      "optimistic_NI_from_10": "inf",
+      "optimistic_NI_multiplier": "inf",
+      "required_sigma_zeta": "impossible_with_sigma_theta_0p02",
+      "significance_sigma": 5,
+      "target_gap_abs": "0.10"
+    },
+    {
+      "error_reduction_factor": "inf",
+      "optimistic_NI_from_10": "inf",
+      "optimistic_NI_multiplier": "inf",
+      "required_sigma_zeta": "impossible_with_sigma_theta_0p02",
+      "significance_sigma": 3,
+      "target_gap_abs": "0.05"
+    },
+    {
+      "error_reduction_factor": "inf",
+      "optimistic_NI_from_10": "inf",
+      "optimistic_NI_multiplier": "inf",
+      "required_sigma_zeta": "impossible_with_sigma_theta_0p02",
+      "significance_sigma": 5,
+      "target_gap_abs": "0.05"
+    }
+  ],
+  "D3_tests": [
+    {
+      "bf10_tau_0p5": "0.781157750643",
+      "bf10_tau_1p0": "0.484028557524",
+      "diff": "-0.32",
+      "p_two_sided": "0.287190930284676",
+      "se": "0.300665927567458",
+      "sig1": "0.3",
+      "sig2": "0.02",
+      "test": "D3_zeta_vs_3_minus_theta_0p38",
+      "val1": "2.3",
+      "val2": "2.62",
+      "z_score": "-1.06430416838038"
+    },
+    {
+      "bf10_tau_0p5": "0.787604687565",
+      "bf10_tau_1p0": "0.488915044973",
+      "diff": "-0.323",
+      "p_two_sided": "0.282152629160144",
+      "se": "0.300326489008213",
+      "sig1": "0.3",
+      "sig2": "0.014",
+      "test": "D3_zeta_vs_3_minus_theta_0p377",
+      "val1": "2.3",
+      "val2": "2.623",
+      "z_score": "-1.07549620769937"
+    },
+    {
+      "bf10_tau_0p5": "42.4308051758",
+      "bf10_tau_1p0": "21.4077332388",
+      "diff": "0.075",
+      "p_two_sided": "0.000187786698849285",
+      "se": "0.0200808366359572",
+      "sig1": "0.02",
+      "sig2": "0.0018",
+      "test": "D3_theta_0p38_vs_BrayMoore",
+      "val1": "0.38",
+      "val2": "0.305",
+      "z_score": "3.73490414566211"
+    },
+    {
+      "bf10_tau_0p5": "12473.0395371",
+      "bf10_tau_1p0": "6287.03306494",
+      "diff": "0.072",
+      "p_two_sided": "3.38096269459475e-7",
+      "se": "0.0141152399908751",
+      "sig1": "0.014",
+      "sig2": "0.0018",
+      "test": "D3_theta_0p377_vs_BrayMoore",
+      "val1": "0.377",
+      "val2": "0.305",
+      "z_score": "5.10086970158105"
+    },
+    {
+      "bf10_tau_0p5": "0.973140576452",
+      "bf10_tau_1p0": "0.636454928155",
+      "diff": "-0.395",
+      "p_two_sided": "0.187958329109834",
+      "se": "0.300005399951401",
+      "sig1": "0.3",
+      "sig2": "0.0018",
+      "test": "D3_zeta_vs_3_minus_BrayMoore",
+      "val1": "2.3",
+      "val2": "2.695",
+      "z_score": "-1.31664296730655"
+    },
+    {
+      "bf10_tau_0p5": "3.8078549041",
+      "bf10_tau_1p0": "3.4917042038",
+      "diff": "-0.7",
+      "p_two_sided": "0.0196306572572907",
+      "se": "0.3",
+      "sig1": "0.3",
+      "sig2": "0.0",
+      "test": "D3_zeta_vs_droplet_3",
+      "val1": "2.3",
+      "val2": "3.0",
+      "z_score": "-2.33333333333333"
+    }
+  ],
+  "D4_BrayMoore_and_drift_tests": [
+    {
+      "bf10_tau_0p5": "4.30822205391e+22",
+      "bf10_tau_1p0": "2.24183834982e+22",
+      "diff": "0.1625",
+      "p_two_sided": "5.08260604077233e-26",
+      "se": "0.0154029218007494",
+      "sig1": "0.009",
+      "sig2": "0.0125",
+      "test": "D4_hiT_1p025_vs_BM_eq",
+      "val1": "1.025",
+      "val2": "0.8625",
+      "z_score": "10.5499464388694"
+    },
+    {
+      "bf10_tau_0p5": "2.807551531e+38",
+      "bf10_tau_1p0": "1.44586674385e+38",
+      "diff": "0.14",
+      "p_two_sided": "4.11522111768557e-42",
+      "se": "0.010295630140987",
+      "sig1": "0.009",
+      "sig2": "0.005",
+      "test": "D4_hiT_1p025_vs_BM_dyn",
+      "val1": "1.025",
+      "val2": "0.885",
+      "z_score": "13.5980020730017"
+    },
+    {
+      "bf10_tau_0p5": "0.199468150419",
+      "bf10_tau_1p0": "0.100059851341",
+      "diff": "0.0402272674806711",
+      "p_two_sided": "0.0894802477056295",
+      "se": "0.0236889362188079",
+      "sig1": "0.02012251722",
+      "sig2": "0.0125",
+      "test": "D4_loT_mean_vs_BM_eq",
+      "val1": "0.902727267480671",
+      "val2": "0.8625",
+      "z_score": "1.69814579722379"
+    },
+    {
+      "bf10_tau_0p5": "159439.585847",
+      "bf10_tau_1p0": "81491.276782",
+      "diff": "0.119233516833054",
+      "p_two_sided": "3.70980933733665e-8",
+      "se": "0.0216625269830837",
+      "sig1": "0.008021806287",
+      "sig2": "0.02012251722",
+      "test": "D4_hiT_vs_loT_NPRT",
+      "val1": "1.02196078431373",
+      "val2": "0.902727267480671",
+      "z_score": "5.50413702548017"
+    },
+    {
+      "bf10_tau_0p5": "67.899448944",
+      "bf10_tau_1p0": "35.3485715808",
+      "diff": "0.159",
+      "p_two_sided": "0.000247229841504725",
+      "se": "0.0433820239269677",
+      "sig1": "0.019",
+      "sig2": "0.039",
+      "test": "D4_T1p400_vs_T0p540",
+      "val1": "1.055",
+      "val2": "0.896",
+      "z_score": "3.66511254218271"
+    }
+  ],
+  "D4_NPRT_TableIII_alt_range_fits": {
+    "constant_chi2": "13.4305975402",
+    "constant_p_value": "0.0196609992551",
+    "linear_p_value": "0.699168081913",
+    "linear_slope": "0.183523686151",
+    "linear_z_slope": "3.35132148608"
+  },
+  "D4_NPRT_TableIII_primary_fits": {
+    "constant_all_6T": {
+      "AIC": "37.3011345426",
+      "BIC": "37.0928940118",
+      "chi2": "35.3011345426",
+      "chi2_per_dof": "7.06022690851",
+      "dof": 5,
+      "mean": "1.00561053192107",
+      "p_value": "1.31014137388e-6",
+      "sigma": "0.00745152840496"
+    },
+    "constant_high_3T": {
+      "chi2": "4.92917277714",
+      "dof": 2,
+      "mean": "1.02196078431373",
+      "p_value": "0.0850440102728",
+      "sigma": "0.00802180628749"
+    },
+    "constant_low_3T": {
+      "chi2": "0.07643737016",
+      "dof": 2,
+      "mean": "0.902727267480671",
+      "p_value": "0.962502432953",
+      "sigma": "0.0201225172178"
+    },
+    "correlation_caveat": "Each temperature uses an independent thermal quench ensemble, though systematic preasymptotic finite-time bias may be correlated across low T (explicitly noted by NPRT 2014 p. 4).",
+    "linear_all_6T": {
+      "AIC": "6.12829261177",
+      "BIC": "5.71181155023",
+      "chi2": "2.12829261177",
+      "delta_AIC_const_minus_lin": "31.1728419308",
+      "delta_BIC_const_minus_lin": "31.3810824616",
+      "dof": 4,
+      "intercept": "0.755585777349236",
+      "p_value": "0.712176449356",
+      "sigma_slope": "0.0365555572017",
+      "slope_dalpha_dT": "0.210544910513931",
+      "z_slope": "5.75958695835"
+    }
+  },
+  "D4_falsifiable_prediction_zeta4": {
+    "from_1704_citation_2p97_2": "2.97 +/- 0.02",
+    "from_NPRT_all6T_union_1sigma": "[2.926, 3.143]",
+    "from_NPRT_hiT_1p025_9": "[2.966, 2.984] (1sigma)",
+    "mean_field_and_droplet": "4.0"
+  },
+  "dps": 80,
+  "theorem": "T5_statistical_falsifiability_and_precision_forecast"
+}

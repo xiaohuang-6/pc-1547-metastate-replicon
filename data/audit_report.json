@@ -1,0 +1,280 @@
+{
+  "audit_summary": {
+    "checked_by_calculation_count": 12,
+    "excluded_unrelated_hits": [
+      "arXiv:2201.07855 (parallel server systems; deleted before citation)"
+    ],
+    "flagged_count": 6,
+    "manual_reading_only_count": 15,
+    "prior_submissions_reviewed": [
+      "#8801 (accepted, Grade C, Feng-Yuan Kuang): window KL refill bound, likelihood ratio moment comparison, V*=0 non-decaying diagnostic.",
+      "#12714 (open, needs-changes, Tianyu Chen): Read 2406.13071 defect decomposition, bulk l-group decoupling, Temesvari D=4 anomaly."
+    ],
+    "unflagged_count": 6
+  },
+  "checked_by_calculation": [
+    {
+      "abs_diff": "0.000000e+00",
+      "abs_tolerance": "5.000000e-01",
+      "audit_type": "checked_by_calculation",
+      "claim": "N_J = N_I * N_O = 10 * 1280 = 12800",
+      "computed_value": "12800",
+      "flagged": false,
+      "id": "AUD-01",
+      "note": "Matches printed source within tolerance.",
+      "rel_diff_pct": "0.0000",
+      "reported_value": "12800",
+      "source": "arXiv:1704.01390v1, p. 3"
+    },
+    {
+      "abs_diff": "6.606171e-03",
+      "abs_tolerance": "5.000000e-03",
+      "audit_type": "checked_by_calculation",
+      "claim": "T / T_c = 0.698 / 1.102 ~ 0.64",
+      "computed_value": "0.6333938294",
+      "flagged": true,
+      "id": "AUD-02",
+      "note": "Rounding gap: 0.698/1.102 = 0.6334 (0.63, not 0.64; ~1.0% shift).",
+      "rel_diff_pct": "1.0322",
+      "reported_value": "0.64",
+      "source": "arXiv:1704.01390v1, p. 3"
+    },
+    {
+      "abs_diff": "3.000000e-03",
+      "abs_tolerance": "5.000000e-03",
+      "audit_type": "checked_by_calculation",
+      "claim": "zeta_{q=0}(D=3) = 2.62(2) vs 3 - 0.377(14) = 2.623(14)",
+      "computed_value": "2.623",
+      "flagged": false,
+      "id": "AUD-03",
+      "note": "Matches printed source within tolerance.",
+      "rel_diff_pct": "0.1145",
+      "reported_value": "2.62",
+      "source": "arXiv:1704.01390v1, p. 4 vs arXiv:2006.12930v1, p. 29"
+    },
+    {
+      "abs_diff": "5.000000e-03",
+      "abs_tolerance": "6.000000e-03",
+      "audit_type": "checked_by_calculation",
+      "claim": "4 - alpha(Table III text: 1.025) vs quoted 2.97",
+      "computed_value": "2.975",
+      "flagged": false,
+      "id": "AUD-04",
+      "note": "Matches printed source within tolerance.",
+      "rel_diff_pct": "0.1684",
+      "reported_value": "2.97",
+      "source": "arXiv:1312.7325v1, p. 4 (Table III) vs arXiv:1704.01390v1, p. 4"
+    },
+    {
+      "abs_diff": "4.999869e-02",
+      "abs_tolerance": "4.900000e-02",
+      "audit_type": "checked_by_calculation",
+      "claim": "T-independence of alpha(T) across T=0.540..1.400 (p >= 0.05 expected if constant)",
+      "computed_value": "1.310141374e-06",
+      "flagged": true,
+      "id": "AUD-05",
+      "note": "Low p-value (p=1.310e-06) rejects a constant alpha(T) across all 6 Table III temperatures; NPRT restricts their headline fit alpha=1.025(9) to T in [1, 1.5] citing preasymptotic drift at low T.",
+      "rel_diff_pct": "99.9974",
+      "reported_value": "0.05",
+      "source": "arXiv:1312.7325v1, p. 4 (Table III, all 6 T)"
+    },
+    {
+      "abs_diff": "4.100000e-02",
+      "abs_tolerance": "2.500000e-02",
+      "audit_type": "checked_by_calculation",
+      "claim": "alpha(T_c=1.805) = 1.766(3) vs 2 + (-0.275) = 1.725(25)",
+      "computed_value": "1.725",
+      "flagged": true,
+      "id": "AUD-06",
+      "note": "1.6-sigma offset (1.725 vs 1.766); NPRT derives dynamic eta=-0.23(1) matching alpha=1.77.",
+      "rel_diff_pct": "2.3216",
+      "reported_value": "1.766",
+      "source": "arXiv:1312.7325v1, p. 4 (Table III & Fig. 4)"
+    },
+    {
+      "abs_diff": "7.500000e-02",
+      "abs_tolerance": "4.000000e-02",
+      "audit_type": "checked_by_calculation",
+      "claim": "D=3 Bray-Moore (3-2+eta)/2 = 0.3050 vs Janus theta(0) = 0.38(2)",
+      "computed_value": "0.305",
+      "flagged": true,
+      "id": "AUD-07",
+      "note": "3.7-sigma tension between Bray-Moore heuristic (0.3050) and Janus theta(0)=0.38(2).",
+      "rel_diff_pct": "19.7368",
+      "reported_value": "0.38",
+      "source": "arXiv:1312.7325v1, p. 1 (citing Bray-Moore 1987) vs arXiv:1312.2790v1, p. 2"
+    },
+    {
+      "abs_diff": "0.000000e+00",
+      "abs_tolerance": "1.000000e-12",
+      "audit_type": "checked_by_calculation",
+      "claim": "c_0 = 1/2 + pi/8 for G_inter(s) - pi/s^2",
+      "computed_value": "0.8926990817",
+      "flagged": false,
+      "id": "AUD-08",
+      "note": "Matches printed source within tolerance.",
+      "rel_diff_pct": "0.0000",
+      "reported_value": "0.8926990817",
+      "source": "Theorem 3 (this work) vs Read arXiv:1407.4136v3 Sec. III.5"
+    },
+    {
+      "abs_diff": "4.440892e-16",
+      "abs_tolerance": "1.000000e-12",
+      "audit_type": "checked_by_calculation",
+      "claim": "c_{3,1} = 3 ln(2+sqrt(3)) - pi/2",
+      "computed_value": "2.380077364",
+      "flagged": false,
+      "id": "AUD-09",
+      "note": "Matches printed source within tolerance.",
+      "rel_diff_pct": "0.0000",
+      "reported_value": "2.380077364",
+      "source": "Theorem 1 (this work) exact cube center-potential benchmark"
+    },
+    {
+      "abs_diff": "0.000000e+00",
+      "abs_tolerance": "1.000000e-12",
+      "audit_type": "checked_by_calculation",
+      "claim": "C_{6.5} = 6 Gamma(1.25) Gamma(0.75) vs 12 int_0^inf p^{1.5}/(p^2+1)^2 dp",
+      "computed_value": "6.664324407",
+      "flagged": false,
+      "id": "AUD-10",
+      "note": "Matches printed source within tolerance.",
+      "rel_diff_pct": "0.0000",
+      "reported_value": "6.664324407",
+      "source": "arXiv:1312.7310v2, Eq. (19b)"
+    },
+    {
+      "abs_diff": "6.000000e+00",
+      "abs_tolerance": "5.000000e-01",
+      "audit_type": "checked_by_calculation",
+      "claim": "Read notes Gaussianity may need D > D_* > 6; cubic w^2 k=1 threshold is D > 12 (vs naive 6)",
+      "computed_value": "12",
+      "flagged": true,
+      "id": "AUD-11",
+      "note": "Exact power-counting threshold D=12 (k=1; also D=8 quartic, D=10 k=0, D=14 k=2) exceeds naive D_u=6.",
+      "rel_diff_pct": "100.0000",
+      "reported_value": "6",
+      "source": "arXiv:1407.4136v3, pp. 20-21 (after Eq. 3.43) vs Theorem 3"
+    },
+    {
+      "abs_diff": "3.500000e-02",
+      "abs_tolerance": "2.000000e-02",
+      "audit_type": "checked_by_calculation",
+      "claim": "Ansatz fit alpha=1.06(6) vs integral estimator alpha=1.025(9)",
+      "computed_value": "1.06",
+      "flagged": true,
+      "id": "AUD-12",
+      "note": "0.035 offset (0.58-sigma combined) between ansatz-dependent Table II and integral-estimator Table III.",
+      "rel_diff_pct": "3.4146",
+      "reported_value": "1.025",
+      "source": "arXiv:1312.7325v1, Table II (p. 3) vs Table III text (p. 4)"
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "notes": "Inspected Sec. I, III.4 (fractal clusters), III.5 (Eqs. 3.20-3.43, pp. 16-21), V (pp. 25-27).",
+      "source": "arXiv:1407.4136v3",
+      "status": "manual_reading_only",
+      "title": "Short-range Ising spin glasses: the metastate interpretation of replica symmetry breaking"
+    },
+    {
+      "id": "MAN-02",
+      "notes": "Inspected Sec. 3.6 (Eqs. 54-57, Read conjecture p. 22), Sec. 4.2-4.3 (p. 29, Fig. 14 p. 32 PNG verified), ref. 81.",
+      "source": "arXiv:2006.12930v1",
+      "status": "manual_reading_only",
+      "title": "Nature of the Spin Glass Phase in Finite Dimensional (Ising) Spin Glasses"
+    },
+    {
+      "id": "MAN-03",
+      "notes": "Inspected pp. 1-4; Fig. 2, 3, 4, 5 PNGs visually verified; zeta=2.3+/-0.3 (W/R<0.75).",
+      "source": "arXiv:1704.01390v1",
+      "status": "manual_reading_only",
+      "title": "Numerical construction of the Aizenman-Wehr metastate"
+    },
+    {
+      "id": "MAN-04",
+      "notes": "Inspected Sec. VI-VII (Prop. 6, local cluster MASs Eq. 7.6, and the inequality 0 <= sup q_{[X]}(Gamma1,Gamma2) <= inf q_{[X]}(Gamma,Gamma) on pp. 58-59, credited explicitly).",
+      "source": "arXiv:2406.13071v2",
+      "status": "manual_reading_only",
+      "title": "Structural analysis of Gibbs states and metastates in short-range classical spin glasses"
+    },
+    {
+      "id": "MAN-05",
+      "notes": "Inspected abstract and introduction: proves D=2 periodic-BC T=0 metastate is supported on a single ground-state pair (already settled item on PC-1547).",
+      "source": "arXiv:2510.27507v1",
+      "status": "manual_reading_only",
+      "title": "Ground State Excitations and Energy Fluctuations in Short-Range Spin Glasses"
+    },
+    {
+      "id": "MAN-06",
+      "notes": "Inspected Eq. (2), replicon band Eqs. (86)-(87), LA kernel Eqs. (88)-(91), propagator inversions Eqs. (110)-(115).",
+      "source": "arXiv:cond-mat/9705215",
+      "status": "manual_reading_only",
+      "title": "Beyond the Sherrington-Kirkpatrick Model"
+    },
+    {
+      "id": "MAN-07",
+      "notes": "Inspected Eqs. (15)-(25), Appendix A (Eq. A1, A4 far-IR classes k=-1,0,1,2), Appendix B (Eqs. B1-B9), Table I PNG visually verified.",
+      "source": "arXiv:1312.7310v2",
+      "status": "manual_reading_only",
+      "title": "The perturbative structure of spin glass field theory"
+    },
+    {
+      "id": "MAN-08",
+      "notes": "Inspected full paper; Table III PNG visually verified.",
+      "source": "arXiv:1312.7325v1",
+      "status": "manual_reading_only",
+      "title": "Spatial correlation functions and dynamical exponents in very large samples of 4D spin glasses"
+    },
+    {
+      "id": "MAN-09",
+      "notes": "Inspected full paper; theta(0)=0.38(2), eta=-0.3900(36) cited from ref. 27.",
+      "source": "arXiv:1312.2790v1",
+      "status": "manual_reading_only",
+      "title": "Ultrametricity and long-range correlations in the Edwards-Anderson spin glass"
+    },
+    {
+      "id": "MAN-10",
+      "notes": "Inspected definitions of C_4(r|q), q_EA Table 4 PNG visually verified, theta(q=0)=0.38(2).",
+      "source": "arXiv:1003.2569v1",
+      "status": "manual_reading_only",
+      "title": "Nature of the spin-glass phase at experimental length scales"
+    },
+    {
+      "id": "MAN-11",
+      "notes": "Inspected abstract & replicon mass evolution near d=6.",
+      "source": "arXiv:1111.3313v2",
+      "status": "manual_reading_only",
+      "title": "Replica symmetry breaking in and around six dimensions"
+    },
+    {
+      "id": "MAN-12",
+      "notes": "Inspected abstract & d=6..8 hyperscaling crossover.",
+      "source": "arXiv:1909.03284v1",
+      "status": "manual_reading_only",
+      "title": "One-step replica-symmetry-breaking phase below the de Almeida-Thouless line in low-dimensional spin glasses"
+    },
+    {
+      "id": "MAN-13",
+      "notes": "Inspected abstract & mutual-information upper bounds on complexity.",
+      "source": "arXiv:2108.11849",
+      "status": "manual_reading_only",
+      "title": "Complexity as information in spin-glass Gibbs states and metastates: upper bounds at nonzero temperature"
+    },
+    {
+      "id": "MAN-14",
+      "notes": "Cross-referenced via accepted PC-1547 submission #8801.",
+      "source": "arXiv:1403.1208",
+      "status": "manual_reading_only",
+      "title": "Incongruence of states in short-range spin glasses (Arguin et al.)"
+    },
+    {
+      "id": "MAN-15",
+      "notes": "Downloaded and cross-referenced for C_4(r|q) background.",
+      "source": "arXiv:0902.0594",
+      "status": "manual_reading_only",
+      "title": "Structure of correlations in three dimensional spin glasses (Contucci et al. 2009)"
+    }
+  ]
+}

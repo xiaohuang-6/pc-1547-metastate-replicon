@@ -1,0 +1,110 @@
+{
+  "file_count": 26,
+  "files": {
+    ".gitignore": {
+      "bytes": 44,
+      "sha256": "7ad1e22f93a6e810cae347faae39ed28486497427cd1fced27c72d9776333608"
+    },
+    "README.md": {
+      "bytes": 5692,
+      "sha256": "864a7b8de22b1695e5352501096373b02359c30090cbc7b811ef5bb72a14ca0e"
+    },
+    "cpp/crosscheck.cpp": {
+      "bytes": 13501,
+      "sha256": "326e805c7316730b21ecff1fd69d02bae42fe416d5e0189b11d61f1f0d801edb"
+    },
+    "data/audit_report.json": {
+      "bytes": 11511,
+      "sha256": "10d98873e83edf7d662ff562bb416a1c0c991f4dc93517fd4c97685ba41517c1"
+    },
+    "data/cpp_compare.json": {
+      "bytes": 6539,
+      "sha256": "54e0b4bf863be7a88fd1b7c5d5fe7687aac813bb58e7b07c6d9f00f9cc691724"
+    },
+    "data/cpp_crosscheck.json": {
+      "bytes": 1155,
+      "sha256": "7d8622f2cf975fd0bbd2cb37c48f38714b7a6934d58f222b0fa7dc409195f7c1"
+    },
+    "data/results_t1.json": {
+      "bytes": 8442,
+      "sha256": "9ab7040114779082af3b41dd93af1b83abbe1229619dc78e5727bcee9e5a7dcb"
+    },
+    "data/results_t2.json": {
+      "bytes": 9401,
+      "sha256": "8baabd92822defb2a46cee4bbd68b5062c006f7990fc2e90ff7015da18e56846"
+    },
+    "data/results_t3.json": {
+      "bytes": 10571,
+      "sha256": "653e03e7df191d7eccb58a28c4fd024f11a4d797969d9104a06b9bbf2ea983c9"
+    },
+    "data/results_t4.json": {
+      "bytes": 6887,
+      "sha256": "50edc59ce7cd52c82f2754660f724c2580f314141ad519c3383df92927f3c6c8"
+    },
+    "data/results_t5.json": {
+      "bytes": 8462,
+      "sha256": "09b93dc2b6979bac8b8daef9f97f0a70c6cfea3c10554615f2c54dc3cabca18c"
+    },
+    "log.md": {
+      "bytes": 8114,
+      "sha256": "be808abc0439c09fd6958034ff85aeee0c4c6dd3a8e534dd470713c27c698253"
+    },
+    "proof.md": {
+      "bytes": 23514,
+      "sha256": "c3c606e6e7b30dee2c7a70e74c09094c4221fd35b5defcf363a9effb714987d6"
+    },
+    "scripts/audit_literature.py": {
+      "bytes": 13535,
+      "sha256": "c0fb93c8dc2854752bc66d1da382d392d7d275aee43e4921457a9298c2852ecd"
+    },
+    "scripts/build_manifest.py": {
+      "bytes": 2932,
+      "sha256": "ea221ee9690fca3b466cc6b759b67d4edfc6c0b321292a5f7f490b610eeee8c3"
+    },
+    "scripts/check_hygiene.py": {
+      "bytes": 2634,
+      "sha256": "8923c0b6876c3f0227de21dd9da38c5517a8f3fff48051bf4d99fac2c5dbfcbc"
+    },
+    "scripts/common_math.py": {
+      "bytes": 1916,
+      "sha256": "2bb49991b945d41256ae83656f2ff960bd22bdc8504e2f4b0f3e933f2e8d4e5f"
+    },
+    "scripts/compare_cpp.py": {
+      "bytes": 5850,
+      "sha256": "78f9623d5f845142badb314642887b405c84386f19d845e5fb68fef548f9ace5"
+    },
+    "scripts/prove_theorem_1.py": {
+      "bytes": 20721,
+      "sha256": "21ecfe6a4dc7a06c000b573c79d4b457f6aeba0537f775c04cd1c85f97fed2c0"
+    },
+    "scripts/prove_theorem_2.py": {
+      "bytes": 15760,
+      "sha256": "ae6f305aa0059c623d0bf2f66d0393dced387414e505d6dd609d6408a33bff41"
+    },
+    "scripts/prove_theorem_3.py": {
+      "bytes": 18324,
+      "sha256": "cfbd59c720e435ae7ead9a42d24d3b59a0c8d5879f4b079731b8a2dc94fc30b8"
+    },
+    "scripts/prove_theorem_4.py": {
+      "bytes": 17728,
+      "sha256": "b0603567d8614b094a9a48c0f9a34b0f76089db69d034a2c23e9c1a0140a0af3"
+    },
+    "scripts/prove_theorem_5.py": {
+      "bytes": 13485,
+      "sha256": "e7caa58f8ae8b293b9b7aaccb7838487054111d2b9bc812f940e03570596e0b7"
+    },
+    "scripts/test_tamper.py": {
+      "bytes": 16420,
+      "sha256": "780d00c4f46d00991ac77660db37cb7b629ba4c6cfc30ecf24e7b97048499eaf"
+    },
+    "trace/events.jsonl": {
+      "bytes": 4522,
+      "sha256": "702be9d4d9b8fb452b6ee1b36a955b5c6c6fd186c6dcd3ddc2a9f4085e9e1651"
+    },
+    "verify.sh": {
+      "bytes": 1354,
+      "sha256": "e61b504dd49ea48936841deb0ae2f19a64762fa0338fcbdff881cdc033a19be1"
+    }
+  },
+  "schema": "pc-manifest/1"
+}

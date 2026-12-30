@@ -1,0 +1,181 @@
+{
+  "rejected_count": 35,
+  "tests": [
+    {
+      "reason": "exit 2",
+      "rejected": true,
+      "test": "T01_refuse_python_dash_O"
+    },
+    {
+      "reason": "exit 2",
+      "rejected": true,
+      "test": "T02_refuse_python_dash_OO"
+    },
+    {
+      "reason": "exit 2",
+      "rejected": true,
+      "test": "T03_refuse_PYTHONOPTIMIZE_1"
+    },
+    {
+      "reason": "exit 2",
+      "rejected": true,
+      "test": "T04_refuse_PYTHONOPTIMIZE_2"
+    },
+    {
+      "reason": "ValueError: tampered negativity bound caught",
+      "rejected": true,
+      "test": "T05_t1_negativity_bound_flip"
+    },
+    {
+      "reason": "ValueError: zero-mode nonzero: 1.4",
+      "rejected": true,
+      "test": "T06_t1_nonzero_q0_row_sum"
+    },
+    {
+      "reason": "ValueError: non-PSD kernel caught",
+      "rejected": true,
+      "test": "T07_t1_non_psd_matrix"
+    },
+    {
+      "reason": "ValueError: c_{3,1} sign flip caught",
+      "rejected": true,
+      "test": "T08_t1_c31_sign_flip"
+    },
+    {
+      "reason": "ValueError: c_{2,1} factor-of-2 tamper caught",
+      "rejected": true,
+      "test": "T09_t1_c21_factor2"
+    },
+    {
+      "reason": "ValueError: reverse window monotonicity refuted: 0.25 < 1.5",
+      "rejected": true,
+      "test": "T10_t1_reverse_window_monotonicity"
+    },
+    {
+      "reason": "ValueError: wrong sign exponent in r* caught",
+      "rejected": true,
+      "test": "T11_t1_rstar_exponent_sign"
+    },
+    {
+      "reason": "ValueError: Model A -1/K vs -1/(K-1) caught",
+      "rejected": true,
+      "test": "T12_t2_modelA_denom_K"
+    },
+    {
+      "reason": "ValueError: corrupt pair corr breaks row sum: 0.6499999999999999",
+      "rejected": true,
+      "test": "T13_t2_modelB_row_sum_tamper"
+    },
+    {
+      "reason": "ValueError: P(Q=0) factor-of-2 caught",
+      "rejected": true,
+      "test": "T14_t2_modelB_P0_factor2"
+    },
+    {
+      "reason": "ValueError: C1 sign flip caught",
+      "rejected": true,
+      "test": "T15_t2_C1_sign_flip"
+    },
+    {
+      "reason": "ValueError: C2 false equality caught",
+      "rejected": true,
+      "test": "T16_t2_C2_false_equality"
+    },
+    {
+      "reason": "ValueError: heavy-tail scaling exponent tamper caught",
+      "rejected": true,
+      "test": "T17_t2_heavy_tail_exp_1"
+    },
+    {
+      "reason": "ValueError: G_inter 1/s sign flip caught",
+      "rejected": true,
+      "test": "T18_t3_G_inter_sign_flip"
+    },
+    {
+      "reason": "ValueError: c_0 pi/4 vs pi/8 caught",
+      "rejected": true,
+      "test": "T19_t3_c0_pi_over_4"
+    },
+    {
+      "reason": "ValueError: c_1 tamper caught",
+      "rejected": true,
+      "test": "T20_t3_c1_tamper"
+    },
+    {
+      "reason": "ValueError: Stieltjes density sign flip breaks sum rule: 1.5707963267948966192313216916397514420985846996875529104874722961539082031431045",
+      "rejected": true,
+      "test": "T21_t3_stieltjes_sum_rule"
+    },
+    {
+      "reason": "ValueError: Parisi eigenvalue factor-of-2 caught",
+      "rejected": true,
+      "test": "T22_t3_parisi_factor2"
+    },
+    {
+      "reason": "ValueError: k=1 threshold is 12, not 6",
+      "rejected": true,
+      "test": "T23_t3_cumulant_k1_not_6"
+    },
+    {
+      "reason": "ValueError: B_3(1,1) tamper caught",
+      "rejected": true,
+      "test": "T24_t3_B3_11_tamper"
+    },
+    {
+      "reason": "ValueError: D=5 Yukawa sign flip caught",
+      "rejected": true,
+      "test": "T25_t3_d5_yukawa_sign"
+    },
+    {
+      "reason": "ValueError: Table I sign flip leaves residual 4*p2/9",
+      "rejected": true,
+      "test": "T26_t4_table1_f_p2_sign"
+    },
+    {
+      "reason": "ValueError: Fisher law rejects wrong eta sign: eps/4",
+      "rejected": true,
+      "test": "T27_t4_fisher_eta_sign"
+    },
+    {
+      "reason": "ValueError: C_d prefactor 6->3 caught",
+      "rejected": true,
+      "test": "T28_t4_Cd_prefactor"
+    },
+    {
+      "reason": "ValueError: linear vs quadrature error combination caught",
+      "rejected": true,
+      "test": "T29_t5_quadrature_se"
+    },
+    {
+      "reason": "ValueError: false claim of T-independence rejected (p=1.310e-06)",
+      "rejected": true,
+      "test": "T30_t5_false_D4_T_independence"
+    },
+    {
+      "reason": "ValueError: wrong dof caught",
+      "rejected": true,
+      "test": "T31_t5_chi2_dof_tamper"
+    },
+    {
+      "reason": "ValueError: AST clean; dynamic flag tamper simulated & caught",
+      "rejected": true,
+      "test": "T32_audit_zero_hardcoded_booleans_and_flag_check"
+    },
+    {
+      "reason": "ValueError: manifest caught byte tamper: hash/size mismatch: data/results_t1.json",
+      "rejected": true,
+      "test": "T33_manifest_byte_flip"
+    },
+    {
+      "reason": "ValueError: manifest caught extra file: unexpected file: data/injected.json",
+      "rejected": true,
+      "test": "T34_manifest_extra_file"
+    },
+    {
+      "reason": "ValueError: simulated leak pattern rejected",
+      "rejected": true,
+      "test": "T35_leak_scanner_guard"
+    }
+  ],
+  "total_tests": 35
+}
