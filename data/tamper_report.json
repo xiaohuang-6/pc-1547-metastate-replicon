@@ -1,5 +1,5 @@
 {
-  "rejected_count": 35,
+  "rejected_count": 38,
   "tests": [
     {
       "reason": "exit 2",
@@ -92,12 +92,12 @@
       "test": "T18_t3_G_inter_sign_flip"
     },
     {
-      "reason": "ValueError: c_0 pi/4 vs pi/8 caught",
+      "reason": "ValueError: c_0(1) pi/4 vs pi/8 caught",
       "rejected": true,
       "test": "T19_t3_c0_pi_over_4"
     },
     {
-      "reason": "ValueError: c_1 tamper caught",
+      "reason": "ValueError: c_1(1) tamper caught",
       "rejected": true,
       "test": "T20_t3_c1_tamper"
     },
@@ -175,7 +175,22 @@
       "reason": "ValueError: simulated leak pattern rejected",
       "rejected": true,
       "test": "T35_leak_scanner_guard"
+    },
+    {
+      "reason": "ValueError: missing 1/x1,1/x1^2 factors caught: 1254.111 vs 314.978",
+      "rejected": true,
+      "test": "T36_t3_x1_factor_missing"
+    },
+    {
+      "reason": "ValueError: c_0(x1=0.5) sign flip caught",
+      "rejected": true,
+      "test": "T37_t3_c0_x1_0p5_tamper"
+    },
+    {
+      "reason": "ValueError: x1=0.5 d^(-3/2) branch singularity nonzero: -6.283173 -> -2*pi",
+      "rejected": true,
+      "test": "T38_t3_branch_x1_0p5_sign"
     }
   ],
-  "total_tests": 35
+  "total_tests": 38
 }

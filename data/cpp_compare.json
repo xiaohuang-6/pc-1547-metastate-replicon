@@ -112,7 +112,7 @@
       "abs_diff": "5.684e-14",
       "cpp": "314.977828928376",
       "python": "314.977828928376",
-      "quantity": "G_inter(0.1)",
+      "quantity": "G_inter(0.1,x1=1)",
       "rel_diff": "1.805e-16",
       "theorem": "T3",
       "tolerance": "1.0e-12"
@@ -121,7 +121,7 @@
       "abs_diff": "5.684e-14",
       "cpp": "5.6843418860808e-14",
       "python": "0",
-      "quantity": "G_0p1_stieltjes_err",
+      "quantity": "G_0p1_x1_spec_err",
       "rel_diff": "5.684e-14",
       "theorem": "T3",
       "tolerance": "1.0e-12"
@@ -130,7 +130,7 @@
       "abs_diff": "4.441e-16",
       "cpp": "4.44089209850063e-16",
       "python": "0",
-      "quantity": "G_1p0_stieltjes_err",
+      "quantity": "G_1p0_x1_spec_err",
       "rel_diff": "4.441e-16",
       "theorem": "T3",
       "tolerance": "1.0e-13"
@@ -139,7 +139,7 @@
       "abs_diff": "1.137e-13",
       "cpp": "305.780242687847",
       "python": "305.780242687848",
-      "quantity": "G_0p1_k160",
+      "quantity": "G_0p1_k160_x1",
       "rel_diff": "3.718e-16",
       "theorem": "T3",
       "tolerance": "1.0e-11"
@@ -148,7 +148,7 @@
       "abs_diff": "0.000e+00",
       "cpp": "0.892699081698724",
       "python": "0.892699081698724",
-      "quantity": "c0_exact",
+      "quantity": "c0_x1_1",
       "rel_diff": "0.000e+00",
       "theorem": "T3",
       "tolerance": "1.0e-14"
@@ -157,7 +157,7 @@
       "abs_diff": "0.000e+00",
       "cpp": "8.15394752570157e-05",
       "python": "8.15394752570157e-05",
-      "quantity": "D5_KL(r=3)",
+      "quantity": "D5_KL(r=3,x1=1)",
       "rel_diff": "0.000e+00",
       "theorem": "T3",
       "tolerance": "1.0e-14"
@@ -166,8 +166,71 @@
       "abs_diff": "1.654e-24",
       "cpp": "4.13981365194083e-09",
       "python": "4.13981365194083e-09",
-      "quantity": "D5_KL(r=10)",
+      "quantity": "D5_KL(r=10,x1=1)",
       "rel_diff": "3.996e-16",
+      "theorem": "T3",
+      "tolerance": "1.0e-14"
+    },
+    {
+      "abs_diff": "4.547e-13",
+      "cpp": "1254.11064186997",
+      "python": "1254.11064186997",
+      "quantity": "G_inter(0.1,x1=0.5)",
+      "rel_diff": "3.626e-16",
+      "theorem": "T3",
+      "tolerance": "1.0e-11"
+    },
+    {
+      "abs_diff": "2.274e-13",
+      "cpp": "2.27373675443232e-13",
+      "python": "0",
+      "quantity": "G_0p1_x05_spec_err",
+      "rel_diff": "2.274e-13",
+      "theorem": "T3",
+      "tolerance": "1.0e-11"
+    },
+    {
+      "abs_diff": "4.547e-13",
+      "cpp": "1217.38563927389",
+      "python": "1217.38563927389",
+      "quantity": "G_0p1_k160_x05",
+      "rel_diff": "3.735e-16",
+      "theorem": "T3",
+      "tolerance": "1.0e-10"
+    },
+    {
+      "abs_diff": "4.441e-16",
+      "cpp": "-3.0707963267949",
+      "python": "-3.0707963267949",
+      "quantity": "c0_x1_0p5",
+      "rel_diff": "1.446e-16",
+      "theorem": "T3",
+      "tolerance": "1.0e-13"
+    },
+    {
+      "abs_diff": "8.882e-16",
+      "cpp": "-6.22492598692313",
+      "python": "-6.22492598692313",
+      "quantity": "c1_x1_0p5",
+      "rel_diff": "1.427e-16",
+      "theorem": "T3",
+      "tolerance": "1.0e-13"
+    },
+    {
+      "abs_diff": "0.000e+00",
+      "cpp": "-0.000356405241055852",
+      "python": "-0.000356405241055852",
+      "quantity": "D5_KL(r=3,x1=0.5)",
+      "rel_diff": "0.000e+00",
+      "theorem": "T3",
+      "tolerance": "1.0e-14"
+    },
+    {
+      "abs_diff": "1.323e-23",
+      "cpp": "-7.78413567798118e-08",
+      "python": "-7.78413567798118e-08",
+      "quantity": "D5_KL(r=10,x1=0.5)",
+      "rel_diff": "1.700e-16",
       "theorem": "T3",
       "tolerance": "1.0e-14"
     },
@@ -256,9 +319,9 @@
   "max_rel_diff_by_theorem": {
     "T1": "2.407e-13",
     "T2": "2.732e-15",
-    "T3": "5.684e-14",
+    "T3": "2.274e-13",
     "T4": "3.553e-15",
     "T5": "1.213e-12"
   },
-  "n_checks": 28
+  "n_checks": 35
 }

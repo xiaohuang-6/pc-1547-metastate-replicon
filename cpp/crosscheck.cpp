@@ -184,25 +184,41 @@ std::vector<int> pareto_sizes(int K, double gamma) {
     return raw;
 }
 
-// ---------- Theorem 3: G_inter(s), Stieltjes, D=5 Kallen-Lehmann, 1-loop bubble ----------
-double G_inter_closed(double s) {
-    return 1.0 / s + 2.0 * (s + 2.0) / (s * s * std::sqrt(1.0 + s)) *
-                         std::atan(1.0 / std::sqrt(1.0 + s));
+// ---------- Theorem 3: G_inter(s; x1), spectral representation, D=5 KL, 1-loop bubble ----------
+double G_inter_closed_x1(double s, double x1) {
+    const double s1 = s + 1.0;
+    const double x12 = x1 * x1;
+    const double rat = (s * s * x12 + s * x12 + 2.0 * s * x1 + 2.0) /
+                       (s * x12 * s1 * (s + 2.0));
+    const double atn = 2.0 * (s * s * x1 + 3.0 * s + 2.0) /
+                       (s * s * x12 * s1 * std::sqrt(s1)) *
+                       std::atan(1.0 / std::sqrt(s1));
+    return rat + atn;
 }
 
-double G_inter_stieltjes(const GLRule& gl, double s) {
-    const double st = gl_composite(gl, {0.0, 0.25, 0.5, 1.0}, [&](double u) {
-        const double u2 = u * u;
-        return 2.0 * (1.0 - u2) / ((1.0 + u2) * (1.0 + u2) * (s + 1.0 + u2));
-    });
-    return kPi / (s * s) + st;
+double G_inter_spectral_x1(const GLRule& gl, double s, double x1) {
+    const double x12 = x1 * x1;
+    const double t_pole = (1.0 - 1.0 / x12) / (s + 2.0);
+    const double t_dip = 4.0 * (1.0 / x1 - 1.0 / x12) *
+                         gl_composite(gl, {0.0, 0.25, 0.5, 1.0}, [&](double u) {
+                             const double d = s + 1.0 + u * u;
+                             return 1.0 / (d * d);
+                         });
+    const double t_cont = (1.0 / x12) *
+                          gl_composite(gl, {0.0, 0.25, 0.5, 1.0}, [&](double u) {
+                              const double u2 = u * u;
+                              return 2.0 * (1.0 - u2) /
+                                     ((1.0 + u2) * (1.0 + u2) * (s + 1.0 + u2));
+                          });
+    return kPi / (x12 * s * s) + t_pole + t_dip + t_cont;
 }
 
-double G_inter_krsb(int k, double s) {
+double G_inter_krsb_x1(int k, double s, double x1) {
+    const long double xl = static_cast<long double>(x1);
     std::vector<long double> ms(k), qs(k), es(k + 1), ws(k + 1);
     for (int j = 0; j < k; ++j) {
-        ms[j] = static_cast<long double>(j + 1) / k;
-        qs[j] = static_cast<long double>(j + 1) / k;
+        ms[j] = xl * static_cast<long double>(j + 1) / k;
+        qs[j] = xl * static_cast<long double>(j + 1) / k;
     }
     for (int j = 0; j < k; ++j) {
         long double e = -qs.back();
@@ -217,22 +233,35 @@ double G_inter_krsb(int k, double s) {
     ws[k] = 1.0L - 1.0L / ms.back();
     const long double r2 = 4.0L * es[0];
     const long double sl = static_cast<long double>(s);
+    const long double x12 = xl * xl;
     long double tot = 0.0L;
     for (int i = 0; i <= k; ++i) {
         for (int j = 0; j <= k; ++j) {
-            tot += (ws[i] * ws[j]) / (sl + r2 - 2.0L * (es[i] + es[j]));
+            tot += (ws[i] * ws[j]) / (sl * x12 + r2 - 2.0L * (es[i] + es[j]));
         }
     }
-    return static_cast<double>(tot);
+    return static_cast<double>(tot * x12);
 }
 
-double D5_KL_corr(const GLRule& gl, double r) {
-    return gl_composite(gl, {0.0, 0.5, 1.0}, [&](double u) {
-        const double u2 = u * u;
-        const double m = std::sqrt(1.0 + u2);
-        return (2.0 * (1.0 - u2) / ((1.0 + u2) * (1.0 + u2))) *
-               std::exp(-m * r) * (1.0 + m * r) / (8.0 * kPi * kPi * r * r * r);
-    });
+double D5_KL_corr_x1(const GLRule& gl, double r, double x1) {
+    const double x12 = x1 * x1;
+    const double m2 = std::sqrt(2.0);
+    const double t_pole = (1.0 - 1.0 / x12) * std::exp(-m2 * r) * (1.0 + m2 * r) /
+                          (8.0 * kPi * kPi * r * r * r);
+    const double t_dip = 4.0 * (1.0 / x1 - 1.0 / x12) *
+                         gl_composite(gl, {0.0, 0.5, 1.0}, [&](double u) {
+                             const double m = std::sqrt(1.0 + u * u);
+                             return std::exp(-m * r) / (16.0 * kPi * kPi * r);
+                         });
+    const double t_cont = (1.0 / x12) *
+                          gl_composite(gl, {0.0, 0.5, 1.0}, [&](double u) {
+                              const double u2 = u * u;
+                              const double m = std::sqrt(1.0 + u2);
+                              return (2.0 * (1.0 - u2) / ((1.0 + u2) * (1.0 + u2))) *
+                                     std::exp(-m * r) * (1.0 + m * r) /
+                                     (8.0 * kPi * kPi * r * r * r);
+                          });
+    return t_pole + t_dip + t_cont;
 }
 
 double bubble_D(double D, double a1, double a2) {
@@ -285,15 +314,22 @@ int main() {
     const std::vector<int> het24 = {1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,3,3,3,3,3,3,3,3,3};
     const double p0_het24 = exact_pareto_P0_dft(gl, het24);
 
-    // T3 checks: G_inter closed form vs Stieltjes vs k-RSB, c_0, D=5 KL, bubbles
-    const double g0p1_closed = G_inter_closed(0.1);
-    const double g0p1_st = G_inter_stieltjes(gl, 0.1);
-    const double g1p0_closed = G_inter_closed(1.0);
-    const double g1p0_st = G_inter_stieltjes(gl, 1.0);
-    const double g0p1_k160 = G_inter_krsb(160, 0.1);
+    // T3 checks: G_inter(s; x1) closed form vs spectral vs k-RSB, c_0/c_1, D=5 KL (x1=1.0 and 0.5), bubbles
+    const double g0p1_closed = G_inter_closed_x1(0.1, 1.0);
+    const double g0p1_st = G_inter_spectral_x1(gl, 0.1, 1.0);
+    const double g1p0_closed = G_inter_closed_x1(1.0, 1.0);
+    const double g1p0_st = G_inter_spectral_x1(gl, 1.0, 1.0);
+    const double g0p1_k160 = G_inter_krsb_x1(160, 0.1, 1.0);
     const double c0_exact = 0.5 + kPi / 8.0;
-    const double kl5_r3 = D5_KL_corr(gl, 3.0);
-    const double kl5_r10 = D5_KL_corr(gl, 10.0);
+    const double kl5_r3 = D5_KL_corr_x1(gl, 3.0, 1.0);
+    const double kl5_r10 = D5_KL_corr_x1(gl, 10.0, 1.0);
+    const double g0p1_x05_closed = G_inter_closed_x1(0.1, 0.5);
+    const double g0p1_x05_sp = G_inter_spectral_x1(gl, 0.1, 0.5);
+    const double g0p1_x05_k160 = G_inter_krsb_x1(160, 0.1, 0.5);
+    const double c0_x05_exact = -0.5 * (3.0 + kPi);
+    const double c1_x05_exact = -kPi - 37.0 / 12.0;
+    const double kl5_x05_r3 = D5_KL_corr_x1(gl, 3.0, 0.5);
+    const double kl5_x05_r10 = D5_KL_corr_x1(gl, 10.0, 0.5);
     const double b3_11 = bubble_D(3.0, 1.0, 1.0);
     const double b5_21 = bubble_D(5.0, 2.0, 1.0);
 
@@ -344,6 +380,13 @@ int main() {
               << "  \"t3_c0_exact\": " << c0_exact << ",\n"
               << "  \"t3_d5_kl_r3\": " << kl5_r3 << ",\n"
               << "  \"t3_d5_kl_r10\": " << kl5_r10 << ",\n"
+              << "  \"t3_G_0p1_x05_closed\": " << g0p1_x05_closed << ",\n"
+              << "  \"t3_G_0p1_x05_spectral_err\": " << std::abs(g0p1_x05_closed - g0p1_x05_sp) << ",\n"
+              << "  \"t3_G_0p1_x05_k160\": " << g0p1_x05_k160 << ",\n"
+              << "  \"t3_c0_x05_exact\": " << c0_x05_exact << ",\n"
+              << "  \"t3_c1_x05_exact\": " << c1_x05_exact << ",\n"
+              << "  \"t3_d5_kl_x05_r3\": " << kl5_x05_r3 << ",\n"
+              << "  \"t3_d5_kl_x05_r10\": " << kl5_x05_r10 << ",\n"
               << "  \"t3_B3_11_err\": " << std::abs(b3_11 - 0.125) << ",\n"
               << "  \"t3_B5_21_err\": " << std::abs(b5_21 - 1.0 / (64.0 * kPi)) << ",\n"
               << "  \"t4_C6p5_quad\": " << c65_quad << ",\n"

@@ -40,17 +40,17 @@ def main() -> None:
                 return row
         raise RuntimeError(f"missing T2 case {name}")
 
-    def find_t3_s(s_str: str) -> dict:
-        for row in t3["G_inter"]["s_point_checks"]:
+    def find_t3_s(x1_str: str, s_str: str) -> dict:
+        for row in t3["G_inter"]["s_point_checks_by_x1"][x1_str]:
             if row["s"] == s_str:
                 return row
-        raise RuntimeError(f"missing T3 s={s_str}")
+        raise RuntimeError(f"missing T3 x1={x1_str}, s={s_str}")
 
-    def find_t3_kl(r_str: str) -> dict:
-        for row in t3["G_inter"]["d5_kallen_lehmann"]:
+    def find_t3_kl(x1_str: str, r_str: str) -> dict:
+        for row in t3["G_inter"]["d5_kallen_lehmann_by_x1"][x1_str]:
             if row["r"] == r_str:
                 return row
-        raise RuntimeError(f"missing T3 KL r={r_str}")
+        raise RuntimeError(f"missing T3 KL x1={x1_str}, r={r_str}")
 
     t1_3 = find_t1(3, "0.38")
     t1_4 = find_t1(4, "1.020")
@@ -67,13 +67,20 @@ def main() -> None:
         ("T2", "modelA_K12", float(cpp["t2_modelA_K12"]), float([r for r in t2["model_A"]["finite_K_checks"] if r["K"] == 12][0]["E_eta1_eta2_cond_Q0"]), 1e-14),
         ("T2", "P0_het24_DFT", float(cpp["t2_p0_het24_dft"]), float(find_t2("bimodal_1_3_K24")["P_Q0_exact"]), 1e-13),
         ("T2", "P0_ht24_DFT", float(cpp["t2_p0_ht24_dft"]), float(find_t2("pareto_gamma1p5_K24")["P_Q0_exact"]), 1e-13),
-        ("T3", "G_inter(0.1)", float(cpp["t3_G_0p1_closed"]), float(find_t3_s("0.1")["G_closed"]), 1e-12),
-        ("T3", "G_0p1_stieltjes_err", float(cpp["t3_G_0p1_stieltjes_err"]), 0.0, 1e-12),
-        ("T3", "G_1p0_stieltjes_err", float(cpp["t3_G_1p0_stieltjes_err"]), 0.0, 1e-13),
-        ("T3", "G_0p1_k160", float(cpp["t3_G_0p1_k160"]), float([r for r in t3["G_inter"]["discrete_krsb_s0p1"] if r["k"] == 160][0]["G_k"]), 1e-11),
-        ("T3", "c0_exact", float(cpp["t3_c0_exact"]), float(t3["G_inter"]["taylor_coeffs"][0]["value_80dps"]), 1e-14),
-        ("T3", "D5_KL(r=3)", float(cpp["t3_d5_kl_r3"]), float(find_t3_kl("3.0")["kallen_lehmann_corr"]), 1e-14),
-        ("T3", "D5_KL(r=10)", float(cpp["t3_d5_kl_r10"]), float(find_t3_kl("10.0")["kallen_lehmann_corr"]), 1e-14),
+        ("T3", "G_inter(0.1,x1=1)", float(cpp["t3_G_0p1_closed"]), float(find_t3_s("1.0", "0.1")["G_closed"]), 1e-12),
+        ("T3", "G_0p1_x1_spec_err", float(cpp["t3_G_0p1_stieltjes_err"]), 0.0, 1e-12),
+        ("T3", "G_1p0_x1_spec_err", float(cpp["t3_G_1p0_stieltjes_err"]), 0.0, 1e-13),
+        ("T3", "G_0p1_k160_x1", float(cpp["t3_G_0p1_k160"]), float([r for r in t3["G_inter"]["discrete_krsb_s0p1_x1_1"] if r["k"] == 160][0]["G_k"]), 1e-11),
+        ("T3", "c0_x1_1", float(cpp["t3_c0_exact"]), float(t3["G_inter"]["taylor_coeffs_x1_1"][0]["value_80dps"]), 1e-14),
+        ("T3", "D5_KL(r=3,x1=1)", float(cpp["t3_d5_kl_r3"]), float(find_t3_kl("1.0", "3.0")["finite_M_corr"]), 1e-14),
+        ("T3", "D5_KL(r=10,x1=1)", float(cpp["t3_d5_kl_r10"]), float(find_t3_kl("1.0", "10.0")["finite_M_corr"]), 1e-14),
+        ("T3", "G_inter(0.1,x1=0.5)", float(cpp["t3_G_0p1_x05_closed"]), float(find_t3_s("0.5", "0.1")["G_closed"]), 1e-11),
+        ("T3", "G_0p1_x05_spec_err", float(cpp["t3_G_0p1_x05_spectral_err"]), 0.0, 1e-11),
+        ("T3", "G_0p1_k160_x05", float(cpp["t3_G_0p1_x05_k160"]), float([r for r in t3["G_inter"]["discrete_krsb_s0p1_x1_0p5"] if r["k"] == 160][0]["G_k"]), 1e-10),
+        ("T3", "c0_x1_0p5", float(cpp["t3_c0_x05_exact"]), float(t3["G_inter"]["taylor_coeffs_x1_0p5"][0]["value_80dps"]), 1e-13),
+        ("T3", "c1_x1_0p5", float(cpp["t3_c1_x05_exact"]), float(t3["G_inter"]["taylor_coeffs_x1_0p5"][1]["value_80dps"]), 1e-13),
+        ("T3", "D5_KL(r=3,x1=0.5)", float(cpp["t3_d5_kl_x05_r3"]), float(find_t3_kl("0.5", "3.0")["finite_M_corr"]), 1e-14),
+        ("T3", "D5_KL(r=10,x1=0.5)", float(cpp["t3_d5_kl_x05_r10"]), float(find_t3_kl("0.5", "10.0")["finite_M_corr"]), 1e-14),
         ("T3", "B3(1,1)_err", float(cpp["t3_B3_11_err"]), 0.0, 1e-14),
         ("T3", "B5(2,1)_err", float(cpp["t3_B5_21_err"]), 0.0, 1e-14),
         ("T4", "C_{6.5}_quad", float(cpp["t4_C6p5_quad"]), float(t4["temesvari_algebra"]["C_d_checks"][0]["C_d_gamma"]), 1e-11),

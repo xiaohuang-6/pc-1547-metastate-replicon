@@ -60,7 +60,7 @@
     "raw_B1_B7_uv_coefficients": [
       {
         "component": "Sigma_R_xx",
-        "note": "Raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) with Eq. (A1) prior to full replica-sum/mass-band renormalization; only Sigma_R_xx matches Table I's p2 coefficient directly here. Table I internal 1/eps UV cancellation is verified separately in table1_uv_cancellation_all_7_rows.",
+        "note": "Diagnostic raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) using leading large-mass Eq. (A1) only (prior to O(x1) propagator expansion and replica-sum renormalization). Only Sigma_R_xx matches Table I's p2 coefficient directly at this level.",
         "ratio_p2_check": "4",
         "raw_c_t12t2": "r**2",
         "raw_c_t1t2": "-4",
@@ -69,7 +69,7 @@
       },
       {
         "component": "Sigma_L_xx",
-        "note": "Raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) with Eq. (A1) prior to full replica-sum/mass-band renormalization; only Sigma_R_xx matches Table I's p2 coefficient directly here. Table I internal 1/eps UV cancellation is verified separately in table1_uv_cancellation_all_7_rows.",
+        "note": "Diagnostic raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) using leading large-mass Eq. (A1) only (prior to O(x1) propagator expansion and replica-sum renormalization). Only Sigma_R_xx matches Table I's p2 coefficient directly at this level.",
         "ratio_p2_check": "12",
         "raw_c_t12t2": "r**2 + 12",
         "raw_c_t1t2": "-12",
@@ -78,7 +78,7 @@
       },
       {
         "component": "Sigma_x_x1x1",
-        "note": "Raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) with Eq. (A1) prior to full replica-sum/mass-band renormalization; only Sigma_R_xx matches Table I's p2 coefficient directly here. Table I internal 1/eps UV cancellation is verified separately in table1_uv_cancellation_all_7_rows.",
+        "note": "Diagnostic raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) using leading large-mass Eq. (A1) only (prior to O(x1) propagator expansion and replica-sum renormalization). Only Sigma_R_xx matches Table I's p2 coefficient directly at this level.",
         "ratio_p2_check": "0",
         "raw_c_t12t2": "r**2 + 3",
         "raw_c_t1t2": "-4",
@@ -87,7 +87,16 @@
       },
       {
         "component": "Sigma_1_xx1",
-        "note": "Raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) with Eq. (A1) prior to full replica-sum/mass-band renormalization; only Sigma_R_xx matches Table I's p2 coefficient directly here. Table I internal 1/eps UV cancellation is verified separately in table1_uv_cancellation_all_7_rows.",
+        "note": "Diagnostic raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) using leading large-mass Eq. (A1) only (prior to O(x1) propagator expansion and replica-sum renormalization). Only Sigma_R_xx matches Table I's p2 coefficient directly at this level.",
+        "ratio_p2_check": "0",
+        "raw_c_t12t2": "3*r**2 + 2*r - 3",
+        "raw_c_t1t2": "0",
+        "table1_f_const": "2*r",
+        "table1_f_p2": "0"
+      },
+      {
+        "component": "deltaSigma_xx1",
+        "note": "Diagnostic raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) using leading large-mass Eq. (A1) only (prior to O(x1) propagator expansion and replica-sum renormalization). Only Sigma_R_xx matches Table I's p2 coefficient directly at this level.",
         "ratio_p2_check": "0",
         "raw_c_t12t2": "3*r**2 - 3*r/2 - 3",
         "raw_c_t1t2": "0",
@@ -96,7 +105,7 @@
       },
       {
         "component": "Sigma_L_x1x1",
-        "note": "Raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) with Eq. (A1) prior to full replica-sum/mass-band renormalization; only Sigma_R_xx matches Table I's p2 coefficient directly here. Table I internal 1/eps UV cancellation is verified separately in table1_uv_cancellation_all_7_rows.",
+        "note": "Diagnostic raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) using leading large-mass Eq. (A1) only (prior to O(x1) propagator expansion and replica-sum renormalization). Only Sigma_R_xx matches Table I's p2 coefficient directly at this level.",
         "ratio_p2_check": "18",
         "raw_c_t12t2": "24",
         "raw_c_t1t2": "-18",
@@ -105,7 +114,7 @@
       },
       {
         "component": "Sigma_LA_x1x1",
-        "note": "Raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) with Eq. (A1) prior to full replica-sum/mass-band renormalization; only Sigma_R_xx matches Table I's p2 coefficient directly here. Table I internal 1/eps UV cancellation is verified separately in table1_uv_cancellation_all_7_rows.",
+        "note": "Diagnostic raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) using leading large-mass Eq. (A1) only (prior to O(x1) propagator expansion and replica-sum renormalization). Only Sigma_R_xx matches Table I's p2 coefficient directly at this level.",
         "ratio_p2_check": "0",
         "raw_c_t12t2": "-17",
         "raw_c_t1t2": "8",
@@ -113,21 +122,7 @@
         "table1_f_p2": "0"
       }
     ],
-    "table1_total_f_sigma_fl_cancellation": [
-      {
-        "component": "Sigma_L_xx",
-        "f_plus_sigma_plus_fl": "0"
-      },
-      {
-        "component": "Sigma_x_x1x1",
-        "f_plus_sigma_plus_fl": "0"
-      },
-      {
-        "component": "Sigma_1_xx1",
-        "f_plus_sigma_plus_fl": "0"
-      }
-    ],
-    "table1_uv_cancellation_all_7_rows": [
+    "table1_consistency_check_all_7_rows": [
       {
         "component": "Sigma_R_xx",
         "f_d6_coeff_1_eps": "2/3 - 2*p2/9",
@@ -177,7 +172,22 @@
         "sum_f_plus_sigma_a": "0",
         "uv_limit_p2_to_inf": "0"
       }
-    ]
+    ],
+    "table1_consistency_f_sigma_fl_3_rows": [
+      {
+        "component": "Sigma_L_xx",
+        "f_plus_sigma_plus_fl": "0"
+      },
+      {
+        "component": "Sigma_x_x1x1",
+        "f_plus_sigma_plus_fl": "0"
+      },
+      {
+        "component": "Sigma_1_xx1",
+        "f_plus_sigma_plus_fl": "0"
+      }
+    ],
+    "table1_scope_note": "The 7/7 UV-limit checks and 3/3 f+sigma^(a)+f^(l)=0 checks below are algebraic consistency checks of the Table I entries transcribed from arXiv:1312.7310v2 (p. 23 PNG). This script does NOT derive f, sigma^(a), or f^(l) from printed Eqs. (B1)-(B7); raw_B1_B7_uv_coefficients documents that leading-order Eq. (A1) alone matches Table I's p^2 coefficient only for Sigma_R_xx."
   },
   "theorem": "T4_Temesvari_propagator_TableI_and_eps_expansion"
 }

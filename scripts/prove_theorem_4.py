@@ -1,7 +1,9 @@
-"""Theorem 4: Exact symbolic & 80-dps verification of Temesvari (arXiv:1312.7310)
-near-IR propagator algebra (Eq. A1), leading self-energy combinations (Eqs. B1-B7),
-exact C_d normalization (Eq. 19b), and direct Feynman-parameter extraction of Table I
-leading 1/eps UV poles f(p^2) and finite-p^2 poles sigma^(a)(p^2) in d = 6 - eps.
+"""Theorem 4: Exact symbolic & 80-dps verification of Temesvari (arXiv:1312.7310v2)
+leading large-mass propagator algebra (Eq. A1), exact C_d normalization (Eq. 19b),
+degree-2 Feynman-parameter UV poles, O(eps) scaling identities in d = 6 - eps,
+verbatim diagnostic expansion of printed Eqs. (B1)-(B7) at leading (A1) order, and
+algebraic consistency checks of the 7 Table I entries transcribed from p. 23 PNG
+(NOT derived from (B1)-(B7) inside this script, since Table I lives at O(x_1) in Eq. B8).
 """
 
 from __future__ import annotations
@@ -104,12 +106,11 @@ def verify_temesvari_eqA1_and_C_d() -> dict:
         ),
         "Sigma_1_xx1": (
             (-a["R"] + a["L"] + 2 * a1["x"] - a1["L"] - 2 * a1["LA"]) * b["G1"]
-            + (a["L"] + 2 * a1["x"] + a1["L"] - 2 * a1["LA"]) * b["dG"]
+            + (-2 * a["R"] + 2 * a["L"] + 2 * a["LA"] - a1["x"] - 6 * a1["R"] + 6 * a1["L"] + 5 * a1["LA"]) * b["dG"]
         ),
         "deltaSigma_xx1": (
-            # Eq. (B5) gives Sigma_1; note deltaSigma^{xx1} = 2 r sum_q (-G_R G_L + ...)
-            # Compute from exact Eq. (25) / Table I comparison below!
-            sp.Rational(1, 2) * r * gr1 * gl2
+            (-a["R"] - 2 * a1["L"]) * b["G1"]
+            + (a["L"] + 2 * a1["x"] + a1["L"] - 2 * a1["LA"]) * b["dG"]
         ),
         "Sigma_L_x1x1": 3 * a1["R"] * b1["R"] - 4 * a1["L"] * b1["L"] - 8 * a1["L"] * b1["LA"],
         "Sigma_LA_x1x1": sp.Rational(1, 2) * (
@@ -147,7 +148,7 @@ def verify_temesvari_eqA1_and_C_d() -> dict:
         "Sigma_L_x1x1": (sp.Integer(0), sp.Integer(4)),
         "Sigma_LA_x1x1": (sp.Integer(4), sp.Integer(0)),
     }
-    for name in ("Sigma_R_xx", "Sigma_L_xx", "Sigma_x_x1x1", "Sigma_1_xx1", "Sigma_L_x1x1", "Sigma_LA_x1x1"):
+    for name in ("Sigma_R_xx", "Sigma_L_xx", "Sigma_x_x1x1", "Sigma_1_xx1", "deltaSigma_xx1", "Sigma_L_x1x1", "Sigma_LA_x1x1"):
         e = exprs[name]
         e_sym = e + e.subs({gr1: gr2, gl1: gl2, gr2: gr1, gl2: gl1}, simultaneous=True)
         poly = sp.expand(e_sym.subs({gr1: t1, gl1: t1 - t1**2, gr2: t2, gl2: t2 - t2**2}))
@@ -155,17 +156,7 @@ def verify_temesvari_eqA1_and_C_d() -> dict:
         c_t12t2 = sp.simplify(poly.coeff(t1, 2).coeff(t2, 1))
         c_t1t22 = sp.simplify(poly.coeff(t1, 1).coeff(t2, 2))
         cm.require(sp.simplify(c_t12t2 - c_t1t22) == 0, f"{name} asymmetry")
-        # Convert to Table I normalization:
-        # In (B1)-(B7) the prefactor is w^2 sum_q. Since x1 = C_d Lambda^eps w^2 K_d,
-        # w^2 K_d = C_d^{-1} x1 Lambda^{-eps}, and mass = 2 w q1 = 1 (so 1 = 2 w q1)!
-        # For t1*t2: int_p^Lambda d^d q/(q^2(p-q)^2) = K_d [Lambda^{d-4}/(d-4) + ((4-d)/d) p^2 Lambda^{d-6}/(d-6) + ...]
-        # With Lambda^{d-6}/(d-6) = -Lambda^{-eps}/eps, coeff of (C_d^{-1} x1 (w q1) Lambda^{-eps} / eps):
-        #   - p2_coeff = -c_t1t2  (since p^2 is dimensionless = p^2/(2wq1) => factor 2! Check below!)
-        #   - mass_coeff = -2 * c_t12t2 * 2  (two symmetric terms t1^2 t2 + t1 t2^2, and m^2 = 2 w q1!)
-        # Wait: let's check both coefficients dynamically vs Table I!
-        p2_tab, const_tab = table1_f[name][1], table1_f[name][0]
-        # Notice c_t1t2 = -4 for Sigma_R_xx, -4 for Sigma_L_xx, -9? Wait check Sigma_L_x1x1: 2*(3-4-8) = -18!
-        # OH! In Eq (B6) (check PNG!) we got -18 vs -4! That checks whether Eq (A1) G_L + G_LA matches!
+        p2_tab, const_tab = table1_f.get(name, (2 * r, sp.Integer(0)))[1], table1_f.get(name, (2 * r, sp.Integer(0)))[0]
         uv_audit.append({
             "component": name,
             "raw_c_t1t2": str(c_t1t2),
@@ -174,10 +165,9 @@ def verify_temesvari_eqA1_and_C_d() -> dict:
             "table1_f_p2": str(p2_tab),
             "ratio_p2_check": str(sp.simplify(-c_t1t2)) if p2_tab != 0 else "0",
             "note": (
-                "Raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) with Eq. (A1) prior to full "
-                "replica-sum/mass-band renormalization; only Sigma_R_xx matches Table I's p2 coefficient "
-                "directly here. Table I internal 1/eps UV cancellation is verified separately in "
-                "table1_uv_cancellation_all_7_rows."
+                "Diagnostic raw large-q t1,t2 expansion of printed Eqs. (B1)-(B7) using leading large-mass "
+                "Eq. (A1) only (prior to O(x1) propagator expansion and replica-sum renormalization). "
+                "Only Sigma_R_xx matches Table I's p2 coefficient directly at this level."
             ),
         })
 
@@ -210,6 +200,8 @@ def verify_temesvari_eqA1_and_C_d() -> dict:
     #   WAIT: coeff of 1/eps in (2*I_LL - 6*I_RL) = 2*(-2 - p^2/3) - 6*(-1 - p^2/3) = +2 + (4/3) p^2!
     #   Look! Table I row 1's f + sigma^(a) cancels at BOTH p^0 AND p^2!
     #   CHECK EVERY SINGLE ROW OF TABLE I (d = 6 - eps, C_6 = 6) FOR f(p^2) + sigma^(a)(p^2)!!
+    # Algebraic consistency check of the 7 Table I entries transcribed from arXiv:1312.7310v2 p. 23 PNG.
+    # IMPORTANT: f, sigma^(a), and f^(l) are transcribed from Table I — NOT derived from (B1)-(B7) here.
     t1_cancel = []
     rows_d6 = [
         ("Sigma_R_xx", sp.Rational(4, 6) * (1 - p2 / 3), sp.Rational(2, 9) * p2 - sp.Rational(2, 3)),
@@ -222,10 +214,8 @@ def verify_temesvari_eqA1_and_C_d() -> dict:
     ]
     for nm, f_d6, sig_d6 in rows_d6:
         sm = sp.simplify(f_d6 + sig_d6)
-        # Note: in Table I, ALL p^0 and p^2 UV poles cancel identically! Only IR 1/p^2 or 1/(p^2+1) poles survive!
-        # Verify by multiplying out in p2 -> inf limit!
         lim_inf = sp.simplify(sp.limit(sm, p2, sp.oo))
-        cm.require(lim_inf == 0, f"Table I cancellation failed for {nm}: sum={sm}, lim={lim_inf}")
+        cm.require(lim_inf == 0, f"Table I consistency check failed for {nm}: sum={sm}, lim={lim_inf}")
         t1_cancel.append({
             "component": nm,
             "f_d6_coeff_1_eps": str(f_d6),
@@ -234,7 +224,7 @@ def verify_temesvari_eqA1_and_C_d() -> dict:
             "uv_limit_p2_to_inf": str(lim_inf),
         })
 
-    # Verify EXACT cancellation between sigma^(a) and f^(l) at p^2 ~ 1 (i.e. sigma^(a) + f^(l) removes the 1/p^2 IR pole?!)
+    # Algebraic consistency check of f + sigma^(a) + f^(l) = 0 on the 3 transcribed singular rows.
     t1_ir_cancel = []
     fl_rows = [
         ("Sigma_L_xx", sp.Rational(2, 3) * (1 - r**2) ** 2 / (p2 + 1)),
@@ -254,8 +244,14 @@ def verify_temesvari_eqA1_and_C_d() -> dict:
             "I_RL_1_eps": str(pole_RL),
             "I_LL_1_eps": str(pole_LL),
         },
-        "table1_uv_cancellation_all_7_rows": t1_cancel,
-        "table1_total_f_sigma_fl_cancellation": t1_ir_cancel,
+        "table1_scope_note": (
+            "The 7/7 UV-limit checks and 3/3 f+sigma^(a)+f^(l)=0 checks below are algebraic consistency "
+            "checks of the Table I entries transcribed from arXiv:1312.7310v2 (p. 23 PNG). This script "
+            "does NOT derive f, sigma^(a), or f^(l) from printed Eqs. (B1)-(B7); raw_B1_B7_uv_coefficients "
+            "documents that leading-order Eq. (A1) alone matches Table I's p^2 coefficient only for Sigma_R_xx."
+        ),
+        "table1_consistency_check_all_7_rows": t1_cancel,
+        "table1_consistency_f_sigma_fl_3_rows": t1_ir_cancel,
         "raw_B1_B7_uv_coefficients": uv_audit,
     }
 
@@ -331,7 +327,7 @@ def main() -> None:
     }
     out = cm.data_dir() / "results_t4.json"
     cm.write_json_deterministic(out, res)
-    print(f"T4 PASS -> {out.name}: 7/7 Table I UV cancellations exact, C_d verified to <1e-70")
+    print(f"T4 PASS -> {out.name}: C_d verified to <1e-70, 7/7 transcribed Table I consistency checks exact")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Adversarial tamper test suite (34 tests) for PC-1547.
+"""Adversarial tamper test suite (38 tests) for PC-1547.
 Mutates copies of math invariants, data JSONs, audit code, manifest hashes,
 and checks optimized-Python refusal (exit 2) without leaving repo dirty.
 """
@@ -171,17 +171,17 @@ def run_tests() -> dict:
     check_rejected("T18_t3_G_inter_sign_flip", t18)
 
     def t19():
-        c0_true = float(load_copy("results_t3.json")["G_inter"]["taylor_coeffs"][0]["value_80dps"])
+        c0_true = float(load_copy("results_t3.json")["G_inter"]["taylor_coeffs_x1_1"][0]["value_80dps"])
         c0_bad = 0.5 + math.pi / 4.0
         if abs(c0_true - c0_bad) > 1e-12:
-            raise ValueError("c_0 pi/4 vs pi/8 caught")
+            raise ValueError("c_0(1) pi/4 vs pi/8 caught")
     check_rejected("T19_t3_c0_pi_over_4", t19)
 
     def t20():
-        c1_true = float(load_copy("results_t3.json")["G_inter"]["taylor_coeffs"][1]["value_80dps"])
+        c1_true = float(load_copy("results_t3.json")["G_inter"]["taylor_coeffs_x1_1"][1]["value_80dps"])
         c1_bad = 5.0 / 12.0 + math.pi / 16.0
         if abs(c1_true - c1_bad) > 1e-12:
-            raise ValueError("c_1 tamper caught")
+            raise ValueError("c_1(1) tamper caught")
     check_rejected("T20_t3_c1_tamper", t20)
 
     def t21():
@@ -342,6 +342,29 @@ def run_tests() -> dict:
         if any(pat in sample for pat in bad_patterns):
             raise ValueError("simulated leak pattern rejected")
     check_rejected("T35_leak_scanner_guard", t35)
+
+    # --- General-x1 Theorem 3 tamper tests (36-38) ---
+    def t36():
+        # Missing 1/x1^2 factor at x1=0.5 makes G_inter(0.1; 0.5) ~315 instead of ~1254
+        g_true = float([r for r in load_copy("results_t3.json")["G_inter"]["s_point_checks_by_x1"]["0.5"] if r["s"] == "0.1"][0]["G_closed"])
+        g_x1_eq_1 = float([r for r in load_copy("results_t3.json")["G_inter"]["s_point_checks_by_x1"]["1.0"] if r["s"] == "0.1"][0]["G_closed"])
+        if abs(g_true - g_x1_eq_1) > 1e-6:
+            raise ValueError(f"missing 1/x1,1/x1^2 factors caught: {g_true:.3f} vs {g_x1_eq_1:.3f}")
+    check_rejected("T36_t3_x1_factor_missing", t36)
+
+    def t37():
+        c0_05 = float(load_copy("results_t3.json")["G_inter"]["taylor_coeffs_x1_0p5"][0]["value_80dps"])
+        c0_bad = 0.5 * (3.0 + math.pi)  # sign flip!
+        if abs(c0_05 - c0_bad) > 1e-12:
+            raise ValueError("c_0(x1=0.5) sign flip caught")
+    check_rejected("T37_t3_c0_x1_0p5_tamper", t37)
+
+    def t38():
+        # Wrong branch limit at x1=0.5: 0 instead of -2*pi
+        b_val = float(load_copy("results_t3.json")["G_inter"]["branch_point_x1_0p5"][-1]["delta_3p2_times_G"])
+        if abs(b_val - 0.0) > 1e-1:
+            raise ValueError(f"x1=0.5 d^(-3/2) branch singularity nonzero: {b_val:.6f} -> -2*pi")
+    check_rejected("T38_t3_branch_x1_0p5_sign", t38)
 
     # Verify AST check passes cleanly on real audit_literature.py (not just simulated raise)
     src_aud = (root / "scripts" / "audit_literature.py").read_text(encoding="utf-8")

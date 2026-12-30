@@ -138,17 +138,17 @@ def main() -> None:
         flag_note="3.7-sigma tension between Bray-Moore heuristic (0.3050) and Janus theta(0)=0.38(2).",
     ))
 
-    # AUD-08: Exact c_0 Taylor constant of G_inter(s) - pi/s^2 from Theorem 3
-    c0_num = float(t3["G_inter"]["taylor_coeffs"][0]["value_80dps"])
+    # AUD-08: Exact c_0(x1=1) Taylor constant of G_inter(s; x1=1) - pi/s^2 from Theorem 3
+    c0_num = float(t3["G_inter"]["taylor_coeffs_x1_1"][0]["value_80dps"])
     c0_exact = 0.5 + math.pi / 8.0
     checks.append(eval_check(
         "AUD-08",
         "Theorem 3 (this work) vs Read arXiv:1407.4136v3 Sec. III.5",
-        "c_0 = 1/2 + pi/8 for G_inter(s) - pi/s^2",
+        "c_0(x1=1) = 1/2 + pi/8 for G_inter(s; 1) - pi/s^2",
         computed=c0_num,
         reported=c0_exact,
         abs_tol=1e-12,
-        flag_note="Discrepancy in G_inter(s) constant term.",
+        flag_note="Discrepancy in G_inter(s; 1) constant term.",
     ))
 
     # AUD-09: Exact D=3 cube center potential c_{3,1} = 3 ln(2+sqrt(3)) - pi/2
@@ -200,6 +200,19 @@ def main() -> None:
         flag_note="0.035 offset (0.58-sigma combined) between ansatz-dependent Table II and integral-estimator Table III.",
     ))
 
+    # AUD-13: Exact c_0(x1=0.5) = -(3 + pi)/2 for general-breakpoint G_inter(s; x1) - pi/(x1^2 s^2)
+    c0_05_num = float(t3["G_inter"]["taylor_coeffs_x1_0p5"][0]["value_80dps"])
+    c0_05_exact = -0.5 * (3.0 + math.pi)
+    checks.append(eval_check(
+        "AUD-13",
+        "Theorem 3 (this work, general-x1 revision)",
+        "c_0(x1=0.5) = -(3 + pi)/2 for G_inter(s; 0.5) - 4*pi/s^2",
+        computed=c0_05_num,
+        reported=c0_05_exact,
+        abs_tol=1e-12,
+        flag_note="Discrepancy in general-x1 G_inter(s; 0.5) constant term.",
+    ))
+
     manual_reading_only = [
         {"id": "MAN-01", "source": "arXiv:1407.4136v3", "title": "Short-range Ising spin glasses: the metastate interpretation of replica symmetry breaking", "status": "manual_reading_only", "notes": "Inspected Sec. I, III.4 (fractal clusters), III.5 (Eqs. 3.20-3.43, pp. 16-21), V (pp. 25-27)."},
         {"id": "MAN-02", "source": "arXiv:2006.12930v1", "title": "Nature of the Spin Glass Phase in Finite Dimensional (Ising) Spin Glasses", "status": "manual_reading_only", "notes": "Inspected Sec. 3.6 (Eqs. 54-57, Read conjecture p. 22), Sec. 4.2-4.3 (p. 29, Fig. 14 p. 32 PNG verified), ref. 81."},
@@ -207,14 +220,14 @@ def main() -> None:
         {"id": "MAN-04", "source": "arXiv:2406.13071v2", "title": "Structural analysis of Gibbs states and metastates in short-range classical spin glasses", "status": "manual_reading_only", "notes": "Inspected Sec. VI-VII (Prop. 6, local cluster MASs Eq. 7.6, and the inequality 0 <= sup q_{[X]}(Gamma1,Gamma2) <= inf q_{[X]}(Gamma,Gamma) on pp. 58-59, credited explicitly)."},
         {"id": "MAN-05", "source": "arXiv:2510.27507v1", "title": "Ground State Excitations and Energy Fluctuations in Short-Range Spin Glasses", "status": "manual_reading_only", "notes": "Inspected abstract and introduction: proves D=2 periodic-BC T=0 metastate is supported on a single ground-state pair (already settled item on PC-1547)."},
         {"id": "MAN-06", "source": "arXiv:cond-mat/9705215", "title": "Beyond the Sherrington-Kirkpatrick Model", "status": "manual_reading_only", "notes": "Inspected Eq. (2), replicon band Eqs. (86)-(87), LA kernel Eqs. (88)-(91), propagator inversions Eqs. (110)-(115)."},
-        {"id": "MAN-07", "source": "arXiv:1312.7310v2", "title": "The perturbative structure of spin glass field theory", "status": "manual_reading_only", "notes": "Inspected Eqs. (15)-(25), Appendix A (Eq. A1, A4 far-IR classes k=-1,0,1,2), Appendix B (Eqs. B1-B9), Table I PNG visually verified."},
+        {"id": "MAN-07", "source": "arXiv:1312.7310v2", "title": "The perturbative structure of spin glass field theory", "status": "manual_reading_only", "notes": "Inspected Eqs. (15)-(25), Appendix A (Eq. A1, A4 far-IR classes k=-1,0,1,2), Appendix B (Eqs. B1-B9, p. 22 PNG visually verified), Table I (p. 23 PNG visually verified; consistency-checked only, not derived from B1-B7)."},
         {"id": "MAN-08", "source": "arXiv:1312.7325v1", "title": "Spatial correlation functions and dynamical exponents in very large samples of 4D spin glasses", "status": "manual_reading_only", "notes": "Inspected full paper; Table III PNG visually verified."},
         {"id": "MAN-09", "source": "arXiv:1312.2790v1", "title": "Ultrametricity and long-range correlations in the Edwards-Anderson spin glass", "status": "manual_reading_only", "notes": "Inspected full paper; theta(0)=0.38(2), eta=-0.3900(36) cited from ref. 27."},
         {"id": "MAN-10", "source": "arXiv:1003.2569v1", "title": "Nature of the spin-glass phase at experimental length scales", "status": "manual_reading_only", "notes": "Inspected definitions of C_4(r|q), q_EA Table 4 PNG visually verified, theta(q=0)=0.38(2)."},
         {"id": "MAN-11", "source": "arXiv:1111.3313v2", "title": "Replica symmetry breaking in and around six dimensions", "status": "manual_reading_only", "notes": "Inspected abstract & replicon mass evolution near d=6."},
         {"id": "MAN-12", "source": "arXiv:1909.03284v1", "title": "One-step replica-symmetry-breaking phase below the de Almeida-Thouless line in low-dimensional spin glasses", "status": "manual_reading_only", "notes": "Inspected abstract & d=6..8 hyperscaling crossover."},
         {"id": "MAN-13", "source": "arXiv:2108.11849", "title": "Complexity as information in spin-glass Gibbs states and metastates: upper bounds at nonzero temperature", "status": "manual_reading_only", "notes": "Inspected abstract & mutual-information upper bounds on complexity."},
-        {"id": "MAN-14", "source": "arXiv:1403.1208", "title": "Incongruence of states in short-range spin glasses (Arguin et al.)", "status": "manual_reading_only", "notes": "Cross-referenced via accepted PC-1547 submission #8801."},
+        {"id": "MAN-14", "source": "arXiv:1403.1208", "title": "Fluctuation bounds for interface free energies in spin glasses (Arguin, Newman, Stein, and Wehr)", "status": "manual_reading_only", "notes": "Cross-referenced via accepted PC-1547 submission #8801."},
         {"id": "MAN-15", "source": "arXiv:0902.0594", "title": "Structure of correlations in three dimensional spin glasses (Contucci et al. 2009)", "status": "manual_reading_only", "notes": "Downloaded and cross-referenced for C_4(r|q) background."},
     ]
 

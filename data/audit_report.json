@@ -1,6 +1,6 @@
 {
   "audit_summary": {
-    "checked_by_calculation_count": 12,
+    "checked_by_calculation_count": 13,
     "excluded_unrelated_hits": [
       "arXiv:2201.07855 (parallel server systems; deleted before citation)"
     ],
@@ -10,7 +10,7 @@
       "#8801 (accepted, Grade C, Feng-Yuan Kuang): window KL refill bound, likelihood ratio moment comparison, V*=0 non-decaying diagnostic.",
       "#12714 (open, needs-changes, Tianyu Chen): Read 2406.13071 defect decomposition, bulk l-group decoupling, Temesvari D=4 anomaly."
     ],
-    "unflagged_count": 6
+    "unflagged_count": 7
   },
   "checked_by_calculation": [
     {
@@ -108,7 +108,7 @@
       "abs_diff": "0.000000e+00",
       "abs_tolerance": "1.000000e-12",
       "audit_type": "checked_by_calculation",
-      "claim": "c_0 = 1/2 + pi/8 for G_inter(s) - pi/s^2",
+      "claim": "c_0(x1=1) = 1/2 + pi/8 for G_inter(s; 1) - pi/s^2",
       "computed_value": "0.8926990817",
       "flagged": false,
       "id": "AUD-08",
@@ -168,6 +168,19 @@
       "rel_diff_pct": "3.4146",
       "reported_value": "1.025",
       "source": "arXiv:1312.7325v1, Table II (p. 3) vs Table III text (p. 4)"
+    },
+    {
+      "abs_diff": "0.000000e+00",
+      "abs_tolerance": "1.000000e-12",
+      "audit_type": "checked_by_calculation",
+      "claim": "c_0(x1=0.5) = -(3 + pi)/2 for G_inter(s; 0.5) - 4*pi/s^2",
+      "computed_value": "-3.070796327",
+      "flagged": false,
+      "id": "AUD-13",
+      "note": "Matches printed source within tolerance.",
+      "rel_diff_pct": "0.0000",
+      "reported_value": "-3.070796327",
+      "source": "Theorem 3 (this work, general-x1 revision)"
     }
   ],
   "manual_reading_only": [
@@ -215,7 +228,7 @@
     },
     {
       "id": "MAN-07",
-      "notes": "Inspected Eqs. (15)-(25), Appendix A (Eq. A1, A4 far-IR classes k=-1,0,1,2), Appendix B (Eqs. B1-B9), Table I PNG visually verified.",
+      "notes": "Inspected Eqs. (15)-(25), Appendix A (Eq. A1, A4 far-IR classes k=-1,0,1,2), Appendix B (Eqs. B1-B9, p. 22 PNG visually verified), Table I (p. 23 PNG visually verified; consistency-checked only, not derived from B1-B7).",
       "source": "arXiv:1312.7310v2",
       "status": "manual_reading_only",
       "title": "The perturbative structure of spin glass field theory"
@@ -267,7 +280,7 @@
       "notes": "Cross-referenced via accepted PC-1547 submission #8801.",
       "source": "arXiv:1403.1208",
       "status": "manual_reading_only",
-      "title": "Incongruence of states in short-range spin glasses (Arguin et al.)"
+      "title": "Fluctuation bounds for interface free energies in spin glasses (Arguin, Newman, Stein, and Wehr)"
     },
     {
       "id": "MAN-15",

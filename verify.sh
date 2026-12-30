@@ -5,6 +5,9 @@ export PYTHONDONTWRITEBYTECODE=1
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
+export BLIS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export FLINT_NUM_THREADS=1
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
@@ -36,7 +39,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -Werror cpp/crosscheck.cpp -o cpp/crosscheck
 python3 scripts/compare_cpp.py
 rm -f cpp/crosscheck
 
-# 4. Run adversarial tamper test suite (35 tests).
+# 4. Run adversarial tamper test suite (38 tests).
 python3 scripts/test_tamper.py
 
 # 5. Verify SHA-256 manifest and repository hygiene.
